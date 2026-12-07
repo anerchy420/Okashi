@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大人のお菓子の家 材料・組立手順書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{--ink:#1f1d1a;--mute:#6b665f;--rule:#d9d4cc;--choc:#5a3826;--soft:#f5f1ea;--pink:#c0405c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:9.6pt/1.65 "Noto Sans JP","IPAGothic",sans-serif}
+h1,h2,h3{font-family:"Noto Serif JP",serif;font-weight:700;line-height:1.3;margin:0}
+h1{font-size:28pt}
+h2{font-size:15pt;border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin:0 0 10px}
+h3{font-size:11pt;margin:14px 0 5px}
+p{margin:0 0 6px}
+.page{break-after:page}
+.cover{height:265mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover .sub{font-size:13pt;color:var(--mute);margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink)}
+.keys div{padding:8px 8px 0 0}
+.keys b{display:block;font:700 16pt "Noto Serif JP",serif}
+.keys span{font-size:8.5pt;color:var(--mute)}
+.toc{columns:2;font-size:10pt;margin:0;padding-left:1.2em}
+table{border-collapse:collapse;width:100%;margin:4px 0 8px;break-inside:auto}
+th,td{border-bottom:1px solid var(--rule);padding:4px 5px;text-align:left;vertical-align:top}
+thead th{background:var(--soft);border-bottom:1.5px solid var(--ink);font-weight:700;font-size:8.6pt}
+tr{break-inside:avoid}
+td.n,th.n{text-align:right;white-space:nowrap}
+.sm{font-size:8.4pt;color:var(--mute)}
+.note{background:var(--soft);padding:6px 9px;margin:6px 0 10px;font-size:8.8pt;break-inside:avoid}
+.warn{border-left:3px solid var(--pink);padding:4px 9px;margin:6px 0 10px;font-size:8.8pt;break-inside:avoid}
+.fig{break-inside:avoid;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:8.4pt;color:var(--mute);margin-top:3px}
+svg text{font-family:"Noto Sans JP","IPAGothic",sans-serif}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 7px 30px;break-inside:avoid}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;font:700 9pt/21px "Noto Sans JP",sans-serif;text-align:center}
+ol.steps b{font-weight:700}
+.phase{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);margin-top:14px;padding-top:5px;break-after:avoid}
+.phase h3{margin:0}
+.phase span{font-size:8.6pt;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{list-style:none;padding:0;margin:0;columns:2;column-gap:16px}
+.chk li{padding-left:18px;position:relative;margin-bottom:4px;break-inside:avoid}
+.chk li::before{content:"";position:absolute;left:0;top:3px;width:10px;height:10px;border:1.2px solid var(--ink)}
+.tpl{width:182mm;height:250mm;display:block}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div>
+    <p class="sm">1/40スケール 平屋住宅 / 木造（お菓子造）</p>
+    <h1 style="margin-top:6px">大人のお菓子の家</h1>
+    <p class="sub">材料・数量・代替品・組立手順書</p>
+  </div>
+  <div class="fig">
+  <svg viewBox="0 0 600 300" aria-hidden="true">
+    <rect width="600" height="300" fill="#f5f1ea"/>
+    <rect x="0" y="236" width="600" height="64" fill="#9aae5a"/>
+    <path d="M70 150 220 70H380L530 150Z" fill="#4a2b1a"/>
+    <g stroke="#2a150b" stroke-width="2"><path d="M140 112H460M105 131H495M180 91H420"/><path d="M220 70 230 150M300 70V150M380 70 370 150"/></g>
+    <rect x="110" y="150" width="380" height="8" fill="#d39a52"/>
+    <rect x="115" y="158" width="370" height="70" fill="#e8c78d"/>
+    <rect x="265" y="158" width="220" height="70" fill="#5a3826"/>
+    <path d="M125 222 170 164M175 222 220 164" stroke="#c98d45" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#3a1f12"><rect x="112" y="155" width="7" height="75"/><rect x="186" y="155" width="7" height="75"/><rect x="260" y="155" width="7" height="75"/><rect x="333" y="155" width="7" height="75"/><rect x="407" y="155" width="7" height="75"/><rect x="480" y="155" width="7" height="75"/></g>
+    <rect x="105" y="228" width="390" height="10" fill="#d6a25a"/>
+    <path d="M265 238H485L495 248H255Z" fill="#efcf96"/>
+    <text x="300" y="285" text-anchor="middle" font-size="12" fill="#1f1d1a">南立面イメージ（模型寸法 母屋 22.75×18.20cm・最高高さ 約11cm）</text>
+  </svg>
+  </div>
+  <div>
+    <div class="keys">
+      <div><b>40×40cm</b><span>台座（実寸16m四方）</span></div>
+      <div><b>22本</b><span>ポッキー柱</span></div>
+      <div><b>約11cm</b><span>最高高さ（実寸4.4m）</span></div>
+      <div><b>3日</b><span>12/25 加工 → 12/27 公開</span></div>
+    </div>
+    <h3 style="margin-top:18px">目次</h3>
+    <ol class="toc">
+      <li>寸法の基本と数量の考え方</li><li>買い物リスト（数量・代替品）</li><li>カットリスト</li><li>図面（軸組伏図・断面図・配置図）</li><li>道具</li><li>工程表</li><li>組立手順</li><li>検査チェックリスト・公開時の注意</li><li>付録 屋根型紙（原寸）</li>
+    </ol>
+    <p class="sm" style="margin-top:14px">寸法は設計図書（1/40換算）から算出。市販品のサイズは商品で違うため「想定」と書いた値は手元の品で測り直してください。2026年12月7日版。</p>
+  </div>
+</section>
+
+<section>
+  <h2>1. 寸法の基本と数量の考え方</h2>
+  <div class="two">
+    <div>
+      <table>
+        <thead><tr><th>項目</th><th class="n">模型寸法</th><th class="n">実寸</th></tr></thead>
+        <tbody>
+          <tr><td>台座（敷地）</td><td class="n">40.0×40.0cm</td><td class="n">16×16m</td></tr>
+          <tr><td>母屋（柱芯）</td><td class="n">22.75×18.20cm</td><td class="n">9.10×7.28m</td></tr>
+          <tr><td>柱間隔（1間）</td><td class="n">4.55cm</td><td class="n">1.82m</td></tr>
+          <tr><td>柱の高さ</td><td class="n">6.75cm</td><td class="n">2.70m</td></tr>
+          <tr><td>軒の出</td><td class="n">2.25cm</td><td class="n">0.90m</td></tr>
+          <tr><td>屋根勾配</td><td class="n">約3.7寸</td><td class="n">約20.5°</td></tr>
+          <tr><td>最高高さ（棟）</td><td class="n">約11cm</td><td class="n">約4.4m</td></tr>
+          <tr><td>縁側</td><td class="n">13.65×2.25cm</td><td class="n">5.46×0.90m</td></tr>
+          <tr><td>太鼓橋</td><td class="n">約10×1.9cm</td><td class="n">約4.0×0.75m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p><b>柱は22本。</b>外周の18本と、母屋を南北に二分する通り（北から9.10cm）の内側4本です。</p>
+      <p><b>梁は柱の通りすべてに架けます。</b>外周 81.9cm＋東西の中通り 22.75cm＋南北の中通り（西から9.10cm）18.20cm＝総延長 約123cm。ビスケットの布基礎も同じ通りに敷くので、総延長は同じ約123cmです。</p>
+      <p><b>屋根は寄棟。</b>軒の出2.25cmを含む屋根の外形は 27.25×22.70cm、棟の長さは4.55cm。棟はちょうど中通りの柱2本（西から9.10cmと13.65cm）の真上に来るので、そこに束を立てて棟木を受けます。屋根面積は台形2面＋三角形2面で約660cm²。</p>
+      <p><b>縁側は軒下に収まります。</b>縁側の奥行き2.25cmは軒の出と同じです。</p>
+      <div class="note">購入量は「必要量＋割れ・カット失敗の予備（2〜5割）」で出しています。お菓子は割れやすいので、予備を削らないのがコツです。</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:8px">2. 買い物リスト（数量・代替品）</h2>
+  <table>
+    <thead><tr><th style="width:15%">材料</th><th style="width:20%">使う部位</th><th style="width:27%">必要量（計算）</th><th style="width:13%">購入目安</th><th>売っていない場合の代替</th></tr></thead>
+    <tbody>
+      <tr><td><b>ポッキー</b>（チョコ）</td><td>柱 6.75cm×22本、束 約3cm×2本</td><td>1本（約13〜14cm想定）から柱1本。チョコ部分を上にして持ち手側を切り落とす。束は端材から。22本＋予備8本</td><td class="n">約30本<br><span class="sm">2〜3箱</span></td><td>プリッツを溶かしチョコにくぐらせた自作ポッキー／トッポ（太いので柱間の壁幅が狭くなる）</td></tr>
+      <tr><td><b>プリッツ</b></td><td>梁・桁、棟木、筋交い</td><td>梁 9.10cm×12本＋4.55cm×3本、棟木 4.55cm×1本、筋交い 約7.9cm×7本。9.10cmは1本から1本、4.55cmは1本から2本。計21本＋予備</td><td class="n">約30本<br><span class="sm">2箱</span></td><td>プレッツェルスティック（輸入品）／細いグリッシーニ／ポッキーの持ち手側</td></tr>
+      <tr><td><b>板チョコ</b></td><td>屋根（寄棟）</td><td>屋根面積 約660cm²。約15×7cm（約50g）の板を想定すると6.3枚分。切り欠きの無駄が多いので4割増し</td><td class="n">9〜10枚</td><td>製菓用チョコをバットに5mm厚で流して自作した板チョコ（型紙どおりに流せて無駄が出ない）</td></tr>
+      <tr><td><b>コーティング用チョコ</b>（溶かしチョコ）</td><td>全接合部、屋根の目地・隅棟・棟包み</td><td>接合で約100g、屋根まわりで約100g</td><td class="n">300g</td><td>板チョコを溶かす（テンパリングしないと室温で柔らかくなる）／ロイヤルアイシング（粉糖150g＋卵白1個分。白いが接着力は最強）</td></tr>
+      <tr><td><b>ウエハース</b></td><td>外壁、縁側、屋根裏の補強</td><td>外壁14区画（各 約4.0×6.75cm）約380cm²＋縁側 約31cm²＋屋根補強 約60cm²＝約470cm²。約7×2.5cmの品を想定すると27枚＋予備3割</td><td class="n">約35枚</td><td>ゴーフレット（薄くて割りやすい）／最中の皮（和風の質感）／薄焼きクラッカー</td></tr>
+      <tr><td><b>ビスケット</b>（長方形・硬め）</td><td>布基礎、縁側の束石、橋台</td><td>布基礎は幅1.5cmの帯で総延長 約123cm。5×5cmの品を想定すると1枚から帯3本（15cm分）で9枚。縁側・橋台に2枚、割れ予備5割</td><td class="n">約16枚</td><td>ショートブレッド（厚くて割れにくい、長方形が多い）／グラハムクラッカー</td></tr>
+      <tr><td><b>青いゼリー</b></td><td>池（12×8×深さ1cm）</td><td>約75ml。水85ml＋ブルーハワイシロップ15ml＋粉ゼラチン5g（固め）</td><td class="n">100ml分</td><td>市販のブルーハワイ味ゼリーを崩して型で固め直す／アガーで作る（室温で溶けにくい）／青い錦玉羹</td></tr>
+      <tr><td><b>グラニュー糖</b></td><td>枯山水（約12×15.7cm、厚さ3mm）</td><td>約57cm³ ≒ 約50g</td><td class="n">100g</td><td>ココナッツファイン（白・湿気に強め）／白いアラザン（粒が大きい）。上白糖・粉糖は湿気で固まるので不可</td></tr>
+      <tr><td><b>抹茶パウダー</b></td><td>苔（地面全体）</td><td>台座1,600cm²から母屋・縁側・枯山水・池を除いた約890cm²</td><td class="n">30g（1袋）</td><td>ピスタチオパウダー／抹茶クッキーを細かく砕いたもの。抹茶ラテの粉は砂糖入りで湿るので不向き</td></tr>
+      <tr><td><b>マーブルチョコ</b></td><td>飛び石</td><td>門〜玄関5個、縁側〜橋3個、橋の南1個＝9個</td><td class="n">1筒</td><td>小石チョコ（石らしく見える）／アーモンドチョコ／糖衣チョコ全般</td></tr>
+      <tr><td><b>バウムクーヘン</b></td><td>太鼓橋のアーチ</td><td>リング型を1.9cm厚に輪切りし、弦10cmの弧を切り出す。外径12〜15cmなら橋の高さ 約2〜2.7cm</td><td class="n">リング型1個</td><td>カステラを7mm厚に切り、三枚継ぎの台形アーチにする／薄焼きクッキーを弧形に焼く</td></tr>
+      <tr><td><b>いちごポッキー</b></td><td>太鼓橋の欄干</td><td>支柱 2cm×10本（片側5本）、手すり 約5.3cm×4本（片側2本で弧に沿わせる）。計 約41cm</td><td class="n">1箱</td><td>ポッキーをピンクのチョコ（ホワイトチョコ＋いちごパウダー）でコーティング</td></tr>
+    </tbody>
+  </table>
+  <h3>お菓子以外に必要なもの</h3>
+  <table>
+    <thead><tr><th style="width:24%">もの</th><th style="width:22%">大きさ・数</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>台座</td><td>40×40cm、1枚</td><td>敷地。5mm厚のMDF板か厚手のケーキボード。たわまないもの</td></tr>
+      <tr><td>母屋ボード（厚紙）</td><td>23.5×19.0cm、1枚</td><td>母屋を冷蔵庫に入る大きさで組むための仮の床。アルミホイルで包む。台座の上にそのまま残す</td></tr>
+      <tr><td>OPPシート（透明フィルム）</td><td>13×9cm、1枚</td><td>池の下に敷き、ゼリーの水分を台座と抹茶に移さない</td></tr>
+      <tr><td>クッキングシート</td><td>1ロール</td><td>屋根パネルの製作台、型紙の保護</td></tr>
+      <tr><td>使い捨て絞り袋（コルネ）</td><td>5〜6枚</td><td>溶かしチョコの点付け・目地埋め</td></tr>
+      <tr><td>アルミホイル</td><td>適量</td><td>池ゼリーの楕円型（12×8cm）を折って作る</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:6px">3. カットリスト</h2>
+  <table>
+    <thead><tr><th style="width:6%">記号</th><th style="width:17%">部材</th><th style="width:14%">材料</th><th class="n" style="width:20%">長さ・寸法</th><th class="n" style="width:9%">数</th><th>切り方・メモ</th></tr></thead>
+    <tbody>
+      <tr><td>C</td><td>柱</td><td>ポッキー</td><td class="n">6.75cm</td><td class="n">22</td><td>チョコ側を上に。持ち手側を落とす。基礎の穴を貫通させて母屋ボードに直接立てる</td></tr>
+      <tr><td>T</td><td>束（棟を受ける短い柱）</td><td>ポッキー端材</td><td class="n">約3.0cm</td><td class="n">2</td><td>屋根を仮置きして現物合わせ。棟の上端が台座から約11cmになる長さ</td></tr>
+      <tr><td>B1</td><td>梁（2間物）</td><td>プリッツ</td><td class="n">9.10cm</td><td class="n">12</td><td>継ぎ目は必ず柱の真上</td></tr>
+      <tr><td>B2</td><td>梁（1間物）</td><td>プリッツ</td><td class="n">4.55cm</td><td class="n">3</td><td>南面・北面・東西中通りの東端で使う</td></tr>
+      <tr><td>R</td><td>棟木</td><td>プリッツ</td><td class="n">4.55cm</td><td class="n">1</td><td>束2本の上に載せる</td></tr>
+      <tr><td>K</td><td>筋交い</td><td>プリッツ</td><td class="n">約7.9cm</td><td class="n">7</td><td>柱の内側の対角。両端を斜めに削って現物合わせ</td></tr>
+      <tr><td>F</td><td>布基礎</td><td>ビスケット</td><td class="n">幅1.5cm</td><td class="n">約123cm分</td><td>濡れ布巾で包丁を拭きながら、ノコ刃で押し切り</td></tr>
+      <tr><td>W</td><td>外壁パネル</td><td>ウエハース</td><td class="n">約4.0×6.75cm</td><td class="n">14区画</td><td>縦張り。1区画に約2.5cm幅を2枚（片方を幅1.5cmに切る）</td></tr>
+      <tr><td>E</td><td>縁側の床</td><td>ウエハース</td><td class="n">13.65×2.25cm</td><td class="n">1式</td><td>ウエハースを継いで作る。継ぎ目は溝方向に合わせる</td></tr>
+      <tr><td>P1</td><td>屋根（台形）</td><td>板チョコ</td><td class="n">底27.25・上4.55・高さ12.12cm</td><td class="n">2</td><td>付録の型紙（原寸・半分）を左右反転して使う</td></tr>
+      <tr><td>P2</td><td>屋根（三角形）</td><td>板チョコ</td><td class="n">底22.70・高さ12.12cm</td><td class="n">2</td><td>同上</td></tr>
+      <tr><td>A</td><td>太鼓橋アーチ</td><td>バウムクーヘン</td><td class="n">弦10×幅1.9cm</td><td class="n">1</td><td>内側を削って床の厚みを7mm前後にする</td></tr>
+      <tr><td>H</td><td>欄干</td><td>いちごポッキー</td><td class="n">支柱2cm・手すり約5.3cm</td><td class="n">10・4</td><td>支柱は片側5本を等間隔に</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>同じ長さを正確に切るコツ：</b>紙に6.75cm・9.10cm・4.55cmの線を引いた「カット治具」を作り、部材を当てて印を付けます。ポッキー・プリッツはカッターで一周浅く筋を入れてから折ると、断面がきれいに出ます。板チョコは、熱湯で温めて水気を拭いた包丁で切ります。</div>
+
+  <h2 style="margin-top:12px">4. 図面</h2>
+  <figure class="fig">
+  <svg viewBox="-4 -4 32.5 27.5" style="width:84%;margin:auto">
+    <rect x="-2.25" y="-2.25" width="27.25" height="22.7" fill="none" stroke="#999" stroke-width=".06" stroke-dasharray=".4 .3"/>
+    <g stroke="#e3c08a" stroke-width="1.5" stroke-linecap="square"><path d="M0 0H22.75V18.2H0Z M0 9.1H22.75 M9.1 0V18.2" fill="none"/></g>
+    <g stroke="#b7732d" stroke-width=".28" fill="none"><path d="M0 0H22.75V18.2H0Z M0 9.1H22.75 M9.1 0V18.2"/></g>
+    <path d="M9.1 9.1H13.65" stroke="#c0405c" stroke-width=".45"/>
+    <g fill="#1f1d1a" id="cols"></g>
+    <g fill="none" stroke="#1f1d1a" stroke-width=".12" stroke-dasharray=".25 .2" id="braces"></g>
+    <g font-size=".62" fill="#1f1d1a" text-anchor="middle">
+      <text x="4.55" y="4.9">水回り</text><text x="15.9" y="4.9">居間</text><text x="4.55" y="13.9">玄関</text><text x="15.9" y="13.9">和室</text>
+      <text x="15.925" y="19.7" fill="#6b665f">縁側 13.65×2.25（軒下）</text>
+      <text x="6.8" y="17.6" fill="#6b665f" font-size=".5">玄関口（壁なし）</text>
+      <text x="11.375" y="8.6" fill="#c0405c" font-size=".5">棟木・束</text>
+      <text x="11.375" y="-2.8">22.75（4.55×5）</text>
+      <text x="11.375" y="21.7" fill="#6b665f" font-size=".5">点線：屋根の外形 27.25×22.70（軒の出 2.25）</text>
+    </g>
+    <text x="-3" y="9.1" font-size=".62" text-anchor="middle" transform="rotate(-90 -3 9.1)">18.20（4.55×4）</text>
+    <text x="26.5" y="-2.8" font-size=".62" text-anchor="middle">北↑</text>
+    <g font-size=".5" fill="#6b665f"><text x="23.3" y="9.3">中通り</text><text x="9.3" y="-.5">中通り</text></g>
+  </svg>
+  <figcaption>軸組伏図（模型寸法cm、北が上）。■柱22本　太い帯：ビスケット布基礎　茶線：プリッツ梁　赤：棟木と束2本の位置　破線の斜線：筋交い7本（北2・東2・西2・南1）</figcaption>
+  </figure>
+</section>
+
+<section class="page">
+  <figure class="fig">
+  <svg viewBox="-4 -1 35 14">
+    <rect x="-4" y="12" width="31" height=".6" fill="#93ab4c"/>
+    <rect x="2.25" y="11.5" width="18.2" height=".5" fill="#d6a25a"/>
+    <g fill="#3a1f12"><rect x="2" y="5.25" width=".5" height="6.75"/><rect x="11.1" y="5.25" width=".5" height="6.75"/><rect x="20.2" y="5.25" width=".5" height="6.75"/></g>
+    <rect x="11.1" y="1.9" width=".5" height="2.9" fill="#c0405c"/>
+    <rect x="1.8" y="4.75" width="19.1" height=".5" fill="#d39a52"/>
+    <circle cx="11.35" cy="1.6" r=".27" fill="#d39a52"/>
+    <path d="M0 5.6 11.35 1.35 22.7 5.6" fill="none" stroke="#4a2b1a" stroke-width=".5"/>
+    <path d="M20.45 11.5h2.25v-.3h-2.25z" fill="#efcf96"/>
+    <g stroke="#6b665f" stroke-width=".05" fill="none"><path d="M-1.5 12V5.25M-1.8 5.25h.6M-1.8 12h.6"/><path d="M25.2 12V1.1M24.9 1.1h.6M24.9 12h.6"/><path d="M0 6.6h2.25M0 6.4v.4M2.25 6.4v.4"/></g>
+    <g font-size=".55" fill="#1f1d1a">
+      <text x="-2" y="8.8" text-anchor="end">柱 6.75</text>
+      <text x="25.6" y="6.8">最高高さ 約11</text>
+      <text x="1" y="7.2" text-anchor="middle" font-size=".38">軒の出2.25</text>
+      <text x="12" y="3.6" fill="#c0405c">束 約3.0</text>
+      <text x="13" y=".9">棟木（屋根の下に隠れる）</text>
+      <text x="3" y="6.1" font-size=".45">梁（プリッツ）</text>
+      <text x="3" y="11.2" font-size=".45" fill="#6b665f">ビスケット布基礎（柱は穴を貫通して床に立つ）</text>
+      <text x="21.3" y="11" font-size=".45" fill="#6b665f">縁側</text>
+    </g>
+  </svg>
+  <figcaption>断面図（南北方向、模型寸法cm）。屋根勾配 約3.7寸。屋根は梁の上端（壁の線）で支え、軒先は外へ2.25cm持ち出す。</figcaption>
+  </figure>
+
+  <figure class="fig" style="width:56%;margin-inline:auto">
+  <svg viewBox="-2 -2 44 45">
+    <rect width="40" height="40" fill="#b5c47a" stroke="#1f1d1a" stroke-width=".12"/>
+    <rect x="1" y="1" width="22.75" height="18.2" fill="#f2e4cc" stroke="#8a5a3c" stroke-width=".12"/>
+    <rect x="10.1" y="19.2" width="13.65" height="2.25" fill="#efcf96"/>
+    <rect x="26.8" y="2" width="11.9" height="15.7" fill="#fbf8f2" stroke="#b8b1a4" stroke-width=".1"/>
+    <ellipse cx="31.3" cy="30.9" rx="6" ry="4" fill="#6fa6e0"/>
+    <rect x="30.45" y="25.9" width="1.9" height="10" fill="#e0b27b" stroke="#c0405c" stroke-width=".15"/>
+    <g fill="#e2493c"><circle cx="5.8" cy="23.4" r=".7"/><circle cx="6.6" cy="26.5" r=".7"/><circle cx="5.9" cy="29.8" r=".7"/><circle cx="6.8" cy="33" r=".7"/><circle cx="6" cy="36.2" r=".7"/><circle cx="23.2" cy="23.1" r=".7"/><circle cx="25.9" cy="24.2" r=".7"/><circle cx="28.5" cy="25.3" r=".7"/><circle cx="31.4" cy="37.6" r=".7"/></g>
+    <rect x="4.5" y="39.6" width="3.5" height=".8" fill="#8a5a3c"/>
+    <g font-size="1.05" fill="#1f1d1a" text-anchor="middle">
+      <text x="12.4" y="10.6">母屋</text><text x="32.75" y="10">枯山水</text><text x="28.4" y="31.3">池</text><text x="35.2" y="27">太鼓橋</text><text x="6.25" y="42.3">門</text>
+      <text x="20" y="-.6">40.0（北↑）</text>
+    </g>
+    <g font-size=".8" fill="#4a463f">
+      <text x="1" y="21.2">北・西から1.0</text>
+      <text x="26.8" y="18.9">x26.8〜38.7 / y2.0〜17.7</text>
+      <text x="25.3" y="38.9">中心(31.3, 30.9) 12×8</text>
+    </g>
+  </svg>
+  <figcaption>配置図（台座上の位置、北西角から測ったcm）。池は元図の12×9cmから12×8cmに縮め、橋（長さ10cm）の両端が1cmずつ岸に載るようにした。橋は南北方向で、中心はx31.4、y25.9〜35.9。●はマーブルチョコの飛び石。</figcaption>
+  </figure>
+
+  <h2>5. 道具</h2>
+  <div class="two">
+    <ul style="margin:0;padding-left:1.2em">
+      <li>ノコ刃のパン切りナイフ、包丁（チョコ用に温める）</li>
+      <li>カッター（新しい刃）、金属定規30cm、直角定規</li>
+      <li>穴あけ：ピンバイス（5mm前後）か、熱した金串</li>
+      <li>鉛筆、ピンセット、竹串、フォーク（砂紋用）</li>
+      <li>湯せん用ボウル2つ、温度計（あれば）</li>
+    </ul>
+    <ul style="margin:0;padding-left:1.2em">
+      <li>茶こし（抹茶用）、小さじ、刷毛</li>
+      <li>仮支え：消しゴムや小箱（柱を垂直に保つ）</li>
+      <li>水平器（スマートフォンのアプリでも可）</li>
+      <li>冷蔵庫の空きスペース 30×25cm以上（母屋ボードと屋根パネル用）</li>
+      <li>使い捨て手袋（後で食べる場合は必須）</li>
+    </ul>
+  </div>
+
+</section>
+
+<section class="page">
+  <h2 style="margin-top:6px">6. 工程表</h2>
+  <table>
+    <thead><tr><th style="width:14%">日</th><th style="width:30%">作業</th><th>内容</th><th class="n">目安時間</th></tr></thead>
+    <tbody>
+      <tr><td><b>12/25</b><br><span class="sm">前日（部材加工）</span></td><td>カット・屋根パネル・池ゼリー</td><td>カットリストの全部材を切る。屋根パネル4枚を作って冷やす。池のゼリーを冷やし固める。台座に配置の墨出し</td><td class="n">約4時間</td></tr>
+      <tr><td><b>12/26</b><br><span class="sm">着工</span></td><td>基礎 → 柱 → 梁 → 筋交い → 外壁 → 束・棟木</td><td>母屋ボードの上で組み、工程ごとに冷蔵庫で15分冷やす。夜は母屋ボードごと冷蔵庫で保管</td><td class="n">約5時間</td></tr>
+      <tr><td><b>12/27</b><br><span class="sm">竣工・公開</span></td><td>移設 → 屋根 → 縁側 → 庭 → 検査 → 公開</td><td>朝に母屋を台座へ移し、屋根を載せる。庭は湿気に弱い順に最後へ（抹茶 → 枯山水 → 飛び石 → 池 → 橋）</td><td class="n">約4時間</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><b>40cmの台座は家庭用冷蔵庫に入りません。</b>母屋は冷蔵庫に入る「母屋ボード」の上で組んで冷やし、固まってから台座へ移します。屋根と庭は台座の上で、暖房を切った涼しい部屋（できれば18℃以下）で作業します。接合には、テンパリング不要で室温でも固まるコーティング用チョコを使います。</div>
+  <h2 style="margin-top:12px">7. 組立手順</h2>
+
+  <div class="phase"><h3>A. 部材加工（12/25）</h3><span>カットリスト参照</span></div>
+  <ol class="steps">
+    <li><b>型紙と治具を用意する。</b>付録の屋根型紙を「実際のサイズ（100%）」で印刷し、5cmの確認線を定規で測って縮尺を確かめる。カット治具（6.75・9.10・4.55・3.0cmの線）も作る。</li>
+    <li><b>柱を切る（C×22本＋予備）。</b>チョコ部分の端から6.75cmに印を付け、カッターで一周筋を入れて折る。長さを揃えて並べ、1mm以上違うものは予備と入れ替える。</li>
+    <li><b>梁・棟木・筋交いを切る。</b>B1 9.10cm×12本、B2 4.55cm×3本、R 4.55cm×1本。筋交いKは約8.2cmで粗く切っておき、取り付け時に削って合わせる。</li>
+    <li><b>布基礎の帯を作る。</b>ビスケットをノコ刃で幅1.5cmの帯に押し切る。総延長約123cm＋予備を用意する。</li>
+    <li><b>屋根パネルを作る（P1×2、P2×2）。</b>クッキングシートを型紙に重ねて透かし、型紙の上に板チョコを並べて温めた包丁で外形に切る。板の継ぎ目には溶かしチョコを絞って埋める。裏面にウエハースの細切りを3本ずつ横に貼って補強し、冷蔵庫で30分以上冷やす。台形は左右反転した型紙で残り半分を作り、中心線でつなぐ。</li>
+    <li><b>池のゼリーを作る。</b>アルミホイルを3重に折って高さ1.5cmの帯にし、12×8cmの楕円の枠にしてバットに置く。水85mlを温めて粉ゼラチン5gを溶かし、ブルーハワイシロップ15mlを混ぜて枠に1cm深さまで流す。一晩冷やす。</li>
+    <li><b>太鼓橋の部材を作る。</b>バウムクーヘンを1.9cm厚に輪切りし、弦10cmの弧を切り出す。内側を削って厚さ7mm前後にする。いちごポッキーで支柱2cm×10本、手すり約5.3cm×4本を切る。</li>
+    <li><b>台座に墨出しする。</b>配置図の寸法で、母屋（北・西から1.0cm）、枯山水、池、橋、飛び石、門の位置を鉛筆で薄く描く。</li>
+  </ol>
+
+  <div class="phase"><h3>B. 基礎・軸組・外壁（12/26 着工）</h3><span>工程ごとに冷蔵庫で15分</span></div>
+  <ol class="steps" style="counter-reset:s 8">
+    <li><b>母屋ボードに通り芯を描く。</b>ボードの端から0.375cm内側を基準に、4.55cm間隔の格子（東西5間・南北4間）と、北から9.10cm・西から9.10cmの中通りを描く。柱22本の位置に印を付ける。</li>
+    <li><b>布基礎を敷く。</b>外周 → 東西の中通り → 南北の中通りの順に、ビスケットの帯を溶かしチョコで点付けして並べる。帯の継ぎ目は柱位置を避ける。冷やす。</li>
+    <li><b>柱穴をあける。</b>柱22か所で、ピンバイス（または熱した金串）でビスケットを貫通する穴をあける。ポッキーがきつめに入る太さに。</li>
+    <li><b>柱を建てる。</b>四隅の4本 → 外周の残り14本 → 中通りの4本の順に差し込み、根元を溶かしチョコで巻く。直角定規で2方向から垂直を見て、消しゴムなどで仮支えする。冷やす。</li>
+    <li><b>梁を架ける。</b>外周に9.10cmの梁を置き、継ぎ目が柱の真上に来るよう配る（南面・北面は9.10＋9.10＋4.55、東面・西面は9.10＋9.10）。続いて東西の中通り（9.10＋9.10＋4.55）、南北の中通り（9.10＋9.10）。柱の頭にチョコを点付けして梁を載せ、固まってから接合部にチョコを盛り足す。冷やす。</li>
+    <li><b>柱間隔を確認する。</b>梁を架けた後、外周の柱間を測って4.55cm±1mmに収まっているか見る。ずれは梁のチョコが柔らかいうちに直す。</li>
+    <li><b>筋交いを入れる。</b>北面2か所（西端・東端の区画）、東面2か所（北端・南端）、西面2か所（北端・南端）、南面1か所（西端）。区画の対角に当てて長さと端の角度を削って合わせ、両端をチョコで留める。冷やす。</li>
+    <li><b>外壁を張る。</b>ウエハースを溝が縦になる向きで、柱の間に1区画2枚ずつ張る（約4.0×6.75cm）。張らないのは玄関口の1区画（南面・西から2番目）と、和室の縁側側3区画（南面・東側）。裏から溶かしチョコを細く絞って留める。冷やす。</li>
+    <li><b>束と棟木を立てる。</b>中通りの西から9.10cmと13.65cmの柱の上（梁の上）に束を立て、上に棟木4.55cmを載せる。屋根パネルを仮に当てて、棟の上端が台座面から約11cmになるよう束の長さを調整する。冷蔵庫で一晩保管。</li>
+  </ol>
+
+  <div class="phase"><h3>C. 屋根・縁側・庭（12/27 竣工）</h3><span>涼しい部屋で作業</span></div>
+  <ol class="steps" style="counter-reset:s 17">
+    <li><b>母屋を台座へ移す。</b>母屋ボードの底に溶かしチョコを点付けし、台座の墨（北・西から1.0cm）に合わせて置く。両手でボードの下を持ち、柱や梁には触れない。</li>
+    <li><b>屋根を載せる。</b>台形パネル2枚を南北から棟木と梁に立てかけ、軒先が四方に2.25cmずつ出ているか確かめる。続いて三角形パネル2枚を東西から載せる。4本の隅棟と棟の合わせ目を溶かしチョコで埋め、棟の上にも一筋絞って棟包みにする。20分そのまま置く。</li>
+    <li><b>梁のたわみを見る。</b>屋根を載せた後、梁の中央が下がっていないかを横から目で見る。下がっていれば、その下に内部から短いプリッツの補助柱を入れる。</li>
+    <li><b>縁側を付ける。</b>和室の南、母屋の西から9.10〜22.75cmの位置に、ビスケット片3個を束石にしてウエハースの床（13.65×2.25cm）を載せる。床の高さは基礎の上端に合わせ、外端が軒先より内側に収まっているか確認する。</li>
+    <li><b>苔（抹茶）を撒く。</b>枯山水と池の範囲に紙をかぶせて覆い、母屋の周りから茶こしで抹茶を薄く均一に振る。濃く見せたい所は2回振る。紙を静かに外す。</li>
+    <li><b>枯山水を作る。</b>範囲内にグラニュー糖を厚さ3mmで敷き、定規でならしてからフォークで砂紋（直線と、石の周りの同心円）を引く。</li>
+    <li><b>飛び石を置く。</b>配置図の9か所にマーブルチョコを置く。転がる場合は裏にチョコを点付けする。</li>
+    <li><b>池を据える。</b>OPPシート（13×9cm）を池の位置に敷き、ゼリーをホイル枠から外してシートの上に滑らせて置く。母屋からは十分に離れている（約8cm）。</li>
+    <li><b>太鼓橋を架ける。</b>池の南北の岸（y25.9とy35.9付近）にビスケット片の橋台を置き、アーチの両端をチョコで固定する。アーチがゼリーに触れていないかを横から確かめる。支柱を片側5本ずつ立て、手すり2本ずつを弧に沿って継いで留める。</li>
+    <li><b>門を置く（任意）。</b>台座南辺の西から4.5〜8.0cmに置く。仕様書では材料が決まっていないので、プリッツ2本と板チョコの端材で作るなど自由に。</li>
+  </ol>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:6px">8. 検査チェックリスト</h2>
+  <p class="sm">完了検査の前に、屋根を載せた状態で確認する。</p>
+  <ul class="chk">
+    <li>柱22本がすべて垂直に立っている</li>
+    <li>柱と梁の接合部のチョコが完全に固まっている</li>
+    <li>梁の継ぎ目がすべて柱の上にある</li>
+    <li>筋交いが外周4面すべてに1か所以上ある（計7本）</li>
+    <li>屋根を載せても梁が下がっていない</li>
+    <li>軒の出が四方とも約2.25cmある</li>
+    <li>最高高さが約11cm（定規で台座面から測る）</li>
+    <li>縁側が軒の下に収まっている</li>
+    <li>池が建物から離れていて、橋がゼリーに触れていない</li>
+    <li>枯山水の砂糖が湿って固まっていない</li>
+    <li>火気（キャンドル等）を近くに置いていない</li>
+    <li>台座がたわまず、水平に置かれている</li>
+  </ul>
+
+  <h2 style="margin-top:16px">9. 公開時・保管の注意</h2>
+  <div class="two">
+    <div>
+      <h3>温度と湿気</h3>
+      <p>チョコは25℃前後から柔らかくなり、ゼラチンのゼリーも室温が高いと緩みます。公開中は暖房を止め、直射日光と照明の熱を避けます。砂糖と抹茶は湿気で固まったり色が変わったりするので、加湿器や鍋の湯気の近くには置きません。</p>
+      <h3>火気</h3>
+      <p>チョコレートとビスケットはよく燃えます。キャンドルなどの火を使う演出は禁止です。</p>
+    </div>
+    <div>
+      <h3>見学者への案内</h3>
+      <p>手を触れない、息を強く吹きかけない（抹茶と砂糖が飛ぶ）、を伝えます。</p>
+      <h3>公開後に食べる場合</h3>
+      <p>作業はすべて手袋で行い、非食品（台座・母屋ボード・ホイル・OPPシート）を取り除いてから食べます。室温で長く置いたゼリーは食べずに処分します。</p>
+      <h3>予備の部材</h3>
+      <p>公開当日まで、予備の柱・梁・ウエハースと溶かしチョコを手元に置いておくと、破損してもすぐ直せます。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin-top:6px">付録 屋根型紙（原寸・半分）</h2>
+  <p class="sm" style="margin:0 0 4px">「実際のサイズ（100%）」で印刷。下の5cm線を測って確認。点線が中心線：型紙を切り抜き、裏返して残り半分を描き足す。</p>
+  <svg class="tpl" viewBox="0 0 182 250">
+    <g fill="#f5f1ea" stroke="#1f1d1a" stroke-width=".4">
+      <path d="M8 4H30.75L144.25 125.2H8Z"/>
+      <path d="M8 128L121.5 249.2H8Z"/>
+    </g>
+    <g stroke="#c0405c" stroke-width=".4" stroke-dasharray="3 2"><path d="M8 4V125.2M8 128V249.2"/></g>
+    <g font-size="5" fill="#1f1d1a">
+      <text x="14" y="62">P1 台形（南面・北面）×2</text>
+      <text x="14" y="70" font-size="3.4">全体：底辺 272.5mm／上辺 45.5mm／高さ 121.2mm</text>
+      <text x="14" y="76" font-size="3.4">この図は中心線から右半分</text>
+      <text x="10" y="11" font-size="3" fill="#c0405c">中心線（上辺＝棟）</text>
+      <text x="40" y="121.5" font-size="3">軒先（底辺の半分 136.25mm）</text>
+      <text x="14" y="212">P2 三角形（東面・西面）×2</text>
+      <text x="14" y="220" font-size="3.4">全体：底辺 227.0mm／高さ 121.2mm</text>
+      <text x="14" y="226" font-size="3.4">この図は中心線から右半分</text>
+      <text x="40" y="245.5" font-size="3">軒先（底辺の半分 113.5mm）</text>
+    </g>
+    <g stroke="#1f1d1a" stroke-width=".5"><path d="M125 170H175M125 167V173M175 167V173"/></g>
+    <text x="150" y="164" font-size="3.6" text-anchor="middle">確認線 50mm</text>
+  </svg>
+</section>
+
+<script>
+{
+  const b=4.55,cols=[];
+  for(let i=0;i<=5;i++)for(let j=0;j<=4;j++){if(i==0||i==5||j==0||j==4||j==2)cols.push([i*b,j*b])}
+  document.getElementById('cols').innerHTML=cols.map(c=>`<rect x="${c[0]-.3}" y="${c[1]-.3}" width=".6" height=".6"/>`).join('');
+  const K=[];
+  [[0,'N'],[4,'N'],[0,'S']].forEach(([i,f])=>{const y=f=='N'?-.8:19;K.push(`<path d="M${i*b+.4} ${y}H${(i+1)*b-.4}"/><text x="${(i+.5)*b}" y="${f=='N'?y-.35:y+.85}" font-size=".55" fill="#1f1d1a" stroke="none" text-anchor="middle">K</text>`)});
+  [[0,'W'],[3,'W'],[0,'E'],[3,'E']].forEach(([j,f])=>{const x=f=='W'?-.8:23.55;K.push(`<path d="M${x} ${j*b+.4}V${(j+1)*b-.4}"/><text x="${f=='W'?x-.4:x+.4}" y="${(j+.5)*b+.2}" font-size=".55" fill="#1f1d1a" stroke="none" text-anchor="${f=='W'?'end':'start'}">K</text>`)});
+  document.getElementById('braces').innerHTML=K.join('');
+}
+</script>
+</body>
+</html>
