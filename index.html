@@ -41,7 +41,8 @@ header{position:fixed;z-index:20;top:0;left:0;right:0;background:color-mix(in sr
 .hero-copy{position:relative;z-index:2}
 .hero-label{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:10px;letter-spacing:.2em}
 .hero-label:before{content:"";width:36px;height:1px;background:var(--accent)}
-.hero h1{font:400 clamp(48px,7vw,88px)/1.18 var(--serif);letter-spacing:.035em;margin:30px 0 26px}
+.hero h1{font:400 clamp(44px,6vw,80px)/1.18 var(--serif);letter-spacing:.035em;margin:30px 0 26px;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-height:880px){.scroll-note{display:none}}
 .hero h1 small{display:block;font:400 12px var(--sans);letter-spacing:.24em;color:var(--muted);margin-bottom:17px}
 .hero-lead{max-width:390px;color:var(--muted);font-size:13px;line-height:2.2}
 .hero-meta{display:flex;gap:30px;margin-top:54px;padding-top:20px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
@@ -125,11 +126,74 @@ footer{padding:45px 0 30px}
 body.light-mode{color-scheme:light;--bg:#f1efe9;--paper:#f8f6f0;--ink:#20231f;--muted:#777970;--line:rgba(32,35,31,.17);--accent:#8b6848;--shadow:0 24px 70px rgba(30,28,22,.09)}
 body.dark-mode{color-scheme:dark;--bg:#171916;--paper:#20231f;--ink:#eeece4;--muted:#a5a69c;--line:rgba(238,236,228,.16);--accent:#c6a17c;--shadow:0 24px 70px rgba(0,0,0,.25)}
 body.dark-mode .hero-art:before{background:#282b25}
+body{overflow-x:clip}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.nav{transition:height .4s ease}
+header.compact .nav{height:60px}
+.material{position:relative;transition:background .4s ease}
+.material::before{content:"";display:block;height:54px;margin:-30px -26px 22px;background:var(--sw);transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.material:hover::before{height:66px}
+.material:hover{background:var(--paper)}
+.m1{--sw:radial-gradient(circle,#a97736 2px,transparent 2.5px) 0 0/22px 22px,#d6a25a}
+.m2{--sw:repeating-linear-gradient(90deg,#3a1f12 0 9px,transparent 9px 26px),#f0e2cc}
+.m3{--sw:repeating-linear-gradient(0deg,#d39a52 0 7px,transparent 7px 16px),#f3e6d0}
+.m4{--sw:linear-gradient(160deg,transparent 46%,#c98d45 46% 54%,transparent 54%),repeating-linear-gradient(90deg,#c99d5b 0 2px,transparent 2px 14px),#e8c78d}
+.m5{--sw:repeating-linear-gradient(90deg,#2a150b 0 2px,transparent 2px 40px),linear-gradient(180deg,transparent 48%,#2a150b 48% 54%,transparent 54%),#5a3522}
+.m6{--sw:radial-gradient(ellipse at 30% 100%,#6a3e27 0 30%,transparent 31%),#3a1f12}
+.m7{--sw:repeating-linear-gradient(90deg,#c99d5b 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,#c99d5b 0 2px,transparent 2px 14px),#e8c78d}
+.m8{--sw:linear-gradient(170deg,rgba(255,255,255,.45) 0 12%,transparent 13%),linear-gradient(#7fb6ec,#2f6fb8)}
+.m9{--sw:repeating-linear-gradient(0deg,transparent 0 10px,#d4cdbf 10px 11px),#fbf8f2}
+.m10{--sw:radial-gradient(circle,#6f8a33 1.4px,transparent 2px) 0 0/9px 9px,#8ea64a}
+.m11{--sw:radial-gradient(circle at 15% 50%,#e2493c 0 11px,transparent 12px),radial-gradient(circle at 38% 40%,#f2c230 0 11px,transparent 12px),radial-gradient(circle at 60% 58%,#3d8ad0 0 11px,transparent 12px),radial-gradient(circle at 83% 45%,#5aae55 0 11px,transparent 12px),#e9e4d8}
+.m12{--sw:repeating-radial-gradient(circle at 50% 120%,#e3a95a 0 7px,#f6d39a 7px 13px),#f3e6d0}
+.mat-nav{display:none}
+@media(max-width:800px){
+ .hero-meta{gap:12px 22px;flex-wrap:wrap}.hero-meta strong{font-size:17px;white-space:nowrap}
+ .hero-art:before{inset:6% 0 -4% 6%}
+ .hero h1,.section-head h2,.intro-title,.garden-copy h3,.open-section h2,.footer-brand{word-break:keep-all;overflow-wrap:anywhere}
+ .section-head p,.intro-body,.garden-copy p{font-size:13.5px}
+ .footer-top{flex-direction:column}.footer-note{text-align:left}
+ .material::before{margin:-24px -18px 18px}
+}
+@media(max-width:600px){
+ .material-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;background:none;border:0;margin-inline:-20px;padding:2px 20px 10px;scroll-padding-inline:20px;scrollbar-width:none}
+ .material-grid::-webkit-scrollbar{display:none}
+ .material{flex:0 0 80%;scroll-snap-align:start;border:1px solid var(--line);min-height:230px}
+ .material p{font-size:12px}.material .mapping{font-size:11.5px}
+ .mat-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:13px var(--serif);color:var(--muted)}
+ .mat-nav button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer}
+ .plan-card svg text{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .s{transform-box:fill-box;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+ .hero .s-ground{animation-name:fade;animation-duration:1.2s}
+ .hero .s-ver{animation-delay:.25s}
+ .hero .s-col{transform-origin:50% 100%;animation-name:grow;animation-delay:.5s}
+ .hero .s-wall{animation-delay:.95s}
+ .hero .s-glaze{animation-name:fade;animation-delay:1.35s}
+ .hero .s-roof{animation-name:drop;animation-duration:1.1s;animation-delay:1.55s}
+ .hero .s-garden{animation-name:fade;animation-delay:2.2s}
+ .hero-copy>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+ .hero-copy>*:nth-child(2){animation-delay:.15s}.hero-copy>*:nth-child(3){animation-delay:.3s}.hero-copy>*:nth-child(4){animation-delay:.45s}
+ .shine{stroke-dasharray:26 140;animation:shine 4.5s linear infinite}
+ @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+ @keyframes grow{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+ @keyframes drop{0%{opacity:0;transform:translateY(-90px)}65%{opacity:1;transform:translateY(5px)}100%{transform:none}}
+ @keyframes shine{to{stroke-dashoffset:-166}}
+ @keyframes pop{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.25)}100%{opacity:1;transform:none}}
+ html.motion .rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ html.motion .rv.in{opacity:1;transform:none}
+ html.motion .plan-card .stones ellipse{opacity:0;transform-box:fill-box;transform-origin:center}
+ html.motion .plan-card.in .stones ellipse{animation:pop .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.6s + var(--i)*.13s)}
+ .hero-art{will-change:transform}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
+ <div class="progress" aria-hidden="true"></div>
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="大人のお菓子の家 トップ"><span class="brand-mark"><span>菓</span></span>大人のお菓子の家</a>
   <nav class="navlinks" id="navlinks" aria-label="メインナビゲーション">
@@ -154,9 +218,10 @@ body.dark-mode .hero-art:before{background:#282b25}
      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0d9aa"/><stop offset="1" stop-color="#c99d63"/></linearGradient>
      <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7d0bf"/><stop offset="1" stop-color="#a9a18e"/></linearGradient>
     </defs>
-    <path d="M85 420 L380 520 L700 390 L405 290Z" fill="url(#ground)" opacity=".6"/>
+    <g class="s s-ground"><path d="M85 420 L380 520 L700 390 L405 290Z" fill="url(#ground)" opacity=".6"/>
     <path d="M155 336 L425 430 L640 335 L370 247Z" fill="#b9ad94"/>
-    <path d="M190 275 L420 355 L610 270 L382 192Z" fill="url(#wall)" stroke="#8e6744" stroke-width="3"/>
+    </g>
+    <g class="s s-wall"><path d="M190 275 L420 355 L610 270 L382 192Z" fill="url(#wall)" stroke="#8e6744" stroke-width="3"/>
     <path d="M190 275 L190 385 L420 468 L420 355Z" fill="#d6b47d" stroke="#8e6744" stroke-width="3"/>
     <path d="M420 355 L610 270 L610 378 L420 468Z" fill="#c49a65" stroke="#8e6744" stroke-width="3"/>
     <!-- wafer cladding -->
@@ -164,7 +229,8 @@ body.dark-mode .hero-art:before{background:#282b25}
      <path d="M205 296 L205 390 M226 303 L226 398 M247 310 L247 405 M268 317 L268 413 M289 324 L289 421 M310 331 L310 428 M331 338 L331 436 M352 345 L352 444 M373 352 L373 452 M394 359 L394 460"/>
      <path d="M438 348 L438 460 M460 338 L460 451 M482 328 L482 441 M504 318 L504 432 M526 308 L526 423 M548 298 L548 413 M570 288 L570 403 M592 278 L592 393"/>
     </g>
-    <!-- roof hip planes -->
+    </g>
+    <g class="s s-roof"><!-- roof hip planes -->
     <path d="M145 269 L382 112 L666 251 L420 355Z" fill="url(#roof)" stroke="#33251d" stroke-width="4"/>
     <path d="M145 269 L382 112 L420 355Z" fill="#60402e" stroke="#33251d" stroke-width="3"/>
     <path d="M382 112 L666 251 L420 355Z" fill="#845b3d" stroke="#33251d" stroke-width="3"/>
@@ -172,7 +238,8 @@ body.dark-mode .hero-art:before{background:#282b25}
      <path d="M190 269 L399 145 M235 284 L415 177 M280 300 L430 209 M325 316 L445 241 M370 332 L460 273"/>
      <path d="M414 134 L638 245 M405 164 L592 270 M397 194 L545 294 M390 225 L498 317"/>
     </g>
-    <!-- eaves and pocky columns -->
+    </g>
+    <g class="s s-col"><!-- eaves and pocky columns -->
     <path d="M160 273 L420 365 L650 260" fill="none" stroke="#3c2b20" stroke-width="12" stroke-linecap="round"/>
     <g stroke="#d5a36b" stroke-width="10" stroke-linecap="round">
      <path d="M195 280 L195 386 M255 301 L255 408 M320 324 L320 431 M385 347 L385 455 M440 355 L440 459 M500 329 L500 433 M555 304 L555 407 M610 279 L610 383"/>
@@ -180,22 +247,26 @@ body.dark-mode .hero-art:before{background:#282b25}
     <g stroke="#6d472e" stroke-width="2" stroke-linecap="round">
      <path d="M195 280 L195 386 M255 301 L255 408 M320 324 L320 431 M385 347 L385 455 M440 355 L440 459 M500 329 L500 433 M555 304 L555 407 M610 279 L610 383"/>
     </g>
-    <!-- front glazing and entrance -->
+    </g>
+    <g class="s s-glaze"><!-- front glazing and entrance -->
     <path d="M276 333 L350 359 L350 425 L276 399Z" fill="#293b37" stroke="#4b3427" stroke-width="5"/>
     <path d="M360 364 L401 379 L401 444 L360 429Z" fill="#59402f" stroke="#3d2a20" stroke-width="4"/>
     <path d="M287 342 L339 360 L339 414 L287 396Z" fill="#9bb0a5" opacity=".65"/>
     <path d="M313 351 L313 405" stroke="#e6d7b7" stroke-width="2"/>
-    <!-- veranda -->
+    </g>
+    <g class="s s-ver"><!-- veranda -->
     <path d="M176 395 L420 480 L625 389 L625 410 L420 502 L176 417Z" fill="#e0c18e" stroke="#916b45" stroke-width="3"/>
     <g stroke="#9b754e" stroke-width="2"><path d="M196 402 L196 423 M225 412 L225 433 M254 422 L254 443 M283 432 L283 453 M312 442 L312 463 M341 452 L341 473 M370 462 L370 483 M399 472 L399 493"/></g>
-    <!-- small garden -->
+    </g>
+    <g class="s s-garden"><!-- small garden -->
     <path d="M530 468 Q590 437 670 462 Q638 506 566 511Z" fill="#7d9e9a" stroke="#526c67" stroke-width="4"/>
-    <path d="M545 478 Q600 455 650 472" fill="none" stroke="#c1d6cb" stroke-width="3"/>
+    <path class="shine" d="M545 478 Q600 455 650 472" fill="none" stroke="#c1d6cb" stroke-width="3"/>
     <path d="M522 482 Q600 400 676 456" fill="none" stroke="#7a5034" stroke-width="9" stroke-linecap="round"/><path d="M522 482 Q600 400 676 456" fill="none" stroke="#e0b27b" stroke-width="3.5" stroke-linecap="round"/><path d="M522 470 Q600 388 676 444" fill="none" stroke="#c98a8f" stroke-width="2"/><g stroke="#c98a8f" stroke-width="2"><path d="M522 482V470M676 456V444M561 449V437M638 440V428"/></g>
     <g fill="#6d765d"><circle cx="126" cy="378" r="28"/><circle cx="145" cy="354" r="24"/><circle cx="665" cy="344" r="30"/><circle cx="684" cy="319" r="22"/></g>
     <g fill="#899178"><circle cx="113" cy="365" r="15"/><circle cx="154" cy="371" r="17"/><circle cx="651" cy="329" r="17"/><circle cx="689" cy="349" r="17"/></g>
     <g stroke="#76573a" stroke-width="7"><path d="M138 378 L137 425 M668 344 L668 398"/></g>
     <path d="M90 462 L168 435 L212 450" fill="none" stroke="#b7a78d" stroke-width="5" stroke-dasharray="2 10"/>
+    </g>
     <text x="80" y="535" fill="#777970" font-size="11" letter-spacing="3">PERSPECTIVE STUDY / NOT TO SCALE</text>
    </svg>
    <div class="art-caption"><span>01 — EXTERIOR STUDY</span><span>POCKY / PRETZ / CHOCOLATE</span></div>
@@ -256,7 +327,7 @@ body.dark-mode .hero-art:before{background:#282b25}
      <path d="M461 366V506M477 366V506" stroke="#c98a8f" stroke-width="2.5"/>
      <text x="488" y="362" font-size="9" fill="#6d5945">太鼓橋</text>
      <!-- stepping stones -->
-     <g fill="#e5b4a2" stroke="#a97b6c"><ellipse cx="160" cy="366" rx="10" ry="7"/><ellipse cx="185" cy="390" rx="10" ry="7"/><ellipse cx="212" cy="410" rx="10" ry="7"/><ellipse cx="240" cy="430" rx="10" ry="7"/><ellipse cx="270" cy="448" rx="10" ry="7"/><ellipse cx="312" cy="465" rx="10" ry="7"/><ellipse cx="355" cy="470" rx="10" ry="7"/><ellipse cx="380" cy="462" rx="10" ry="7"/></g>
+     <g class="stones" fill="#e5b4a2" stroke="#a97b6c"><ellipse cx="160" cy="366" rx="10" ry="7"/><ellipse cx="185" cy="390" rx="10" ry="7"/><ellipse cx="212" cy="410" rx="10" ry="7"/><ellipse cx="240" cy="430" rx="10" ry="7"/><ellipse cx="270" cy="448" rx="10" ry="7"/><ellipse cx="312" cy="465" rx="10" ry="7"/><ellipse cx="355" cy="470" rx="10" ry="7"/><ellipse cx="380" cy="462" rx="10" ry="7"/></g>
      <!-- third tree -->
      <g fill="#758269"><circle cx="365" cy="510" r="18"/><circle cx="384" cy="502" r="14"/></g><path d="M374 515 L374 535" stroke="#76573a" stroke-width="5"/>
      <!-- gate -->
@@ -292,19 +363,20 @@ body.dark-mode .hero-art:before{background:#282b25}
  <div class="wrap">
   <div class="section-head"><div><div class="kicker">03 / MATERIALS</div><h2>素材の置き換え。</h2></div><p>建築の部材が担う役割を、お菓子の形・質感・接着性に対応させています。</p></div>
   <div class="material-grid">
-   <article class="material"><div class="material-no">01 / FOUNDATION</div><h3>ビスケット</h3><p>基礎・土台</p><span class="mapping">布基礎に相当。柱位置に穴を設ける。</span></article>
-   <article class="material"><div class="material-no">02 / COLUMN</div><h3>ポッキー</h3><p>柱 — 杉 105角に相当</p><span class="mapping">6.75cmにカットした柱材。計22本。</span></article>
-   <article class="material"><div class="material-no">03 / BEAM</div><h3>プリッツ</h3><p>梁・桁 — 米松に相当</p><span class="mapping">水平材として柱間をつなぐ。</span></article>
-   <article class="material"><div class="material-no">04 / BRACING</div><h3>プリッツ</h3><p>筋交い — 45 × 90に相当</p><span class="mapping">外周4面に各1か所以上配置。</span></article>
-   <article class="material"><div class="material-no">05 / ROOF & WALL</div><h3>板チョコとウエハース</h3><p>屋根・外壁</p><span class="mapping">寄棟屋根は板チョコ葺き、外壁はウエハース張り。</span></article>
-   <article class="material"><div class="material-no">06 / JOINT</div><h3>溶かしチョコ</h3><p>接合材 — 金物に相当</p><span class="mapping">部材を接合し、冷蔵庫で硬化させる。</span></article>
-   <article class="material"><div class="material-no">07 / VERANDA</div><h3>ウエハース</h3><p>縁側 — 檜板に相当</p><span class="mapping">和室南側に設けた縁側の床材。</span></article>
-   <article class="material"><div class="material-no">08 / POND</div><h3>青いゼリー</h3><p>池 — 防水モルタルに相当</p><span class="mapping">建物から離して設置する。</span></article>
-   <article class="material"><div class="material-no">09 / DRY GARDEN</div><h3>グラニュー糖</h3><p>枯山水 — 白砂利に相当</p><span class="mapping">湿気を避けて敷き詰める。</span></article>
-   <article class="material"><div class="material-no">10 / MOSS</div><h3>抹茶パウダー</h3><p>苔 — 杉苔に相当</p><span class="mapping">茶こしで散布する。</span></article>
-   <article class="material"><div class="material-no">11 / GARDEN PATH</div><h3>マーブルチョコ</h3><p>飛び石 — 鞍馬石に相当</p><span class="mapping">門から玄関、縁側から橋へとつなぐ。</span></article>
-   <article class="material"><div class="material-no">12 / BRIDGE</div><h3>バウムクーヘンといちごポッキー</h3><p>太鼓橋 — 木造アーチ橋に相当</p><span class="mapping">薄切りバウムクーヘンのアーチに、いちごポッキーの欄干。両岸のビスケットにチョコで固定し、ゼリーには触れさせない。</span></article>
+   <article class="material m1"><div class="material-no">01 / FOUNDATION</div><h3>ビスケット</h3><p>基礎・土台</p><span class="mapping">布基礎に相当。柱位置に穴を設ける。</span></article>
+   <article class="material m2"><div class="material-no">02 / COLUMN</div><h3>ポッキー</h3><p>柱 — 杉 105角に相当</p><span class="mapping">6.75cmにカットした柱材。計22本。</span></article>
+   <article class="material m3"><div class="material-no">03 / BEAM</div><h3>プリッツ</h3><p>梁・桁 — 米松に相当</p><span class="mapping">水平材として柱間をつなぐ。</span></article>
+   <article class="material m4"><div class="material-no">04 / BRACING</div><h3>プリッツ</h3><p>筋交い — 45 × 90に相当</p><span class="mapping">外周4面に各1か所以上配置。</span></article>
+   <article class="material m5"><div class="material-no">05 / ROOF & WALL</div><h3>板チョコとウエハース</h3><p>屋根・外壁</p><span class="mapping">寄棟屋根は板チョコ葺き、外壁はウエハース張り。</span></article>
+   <article class="material m6"><div class="material-no">06 / JOINT</div><h3>溶かしチョコ</h3><p>接合材 — 金物に相当</p><span class="mapping">部材を接合し、冷蔵庫で硬化させる。</span></article>
+   <article class="material m7"><div class="material-no">07 / VERANDA</div><h3>ウエハース</h3><p>縁側 — 檜板に相当</p><span class="mapping">和室南側に設けた縁側の床材。</span></article>
+   <article class="material m8"><div class="material-no">08 / POND</div><h3>青いゼリー</h3><p>池 — 防水モルタルに相当</p><span class="mapping">建物から離して設置する。</span></article>
+   <article class="material m9"><div class="material-no">09 / DRY GARDEN</div><h3>グラニュー糖</h3><p>枯山水 — 白砂利に相当</p><span class="mapping">湿気を避けて敷き詰める。</span></article>
+   <article class="material m10"><div class="material-no">10 / MOSS</div><h3>抹茶パウダー</h3><p>苔 — 杉苔に相当</p><span class="mapping">茶こしで散布する。</span></article>
+   <article class="material m11"><div class="material-no">11 / GARDEN PATH</div><h3>マーブルチョコ</h3><p>飛び石 — 鞍馬石に相当</p><span class="mapping">門から玄関、縁側から橋へとつなぐ。</span></article>
+   <article class="material m12"><div class="material-no">12 / BRIDGE</div><h3>バウムクーヘンといちごポッキー</h3><p>太鼓橋 — 木造アーチ橋に相当</p><span class="mapping">薄切りバウムクーヘンのアーチに、いちごポッキーの欄干。両岸のビスケットにチョコで固定し、ゼリーには触れさせない。</span></article>
   </div>
+  <div class="mat-nav" aria-label="素材の切り替え"><button type="button" id="matPrev" aria-label="前の素材">←</button><span id="matCount">01 / 12</span><button type="button" id="matNext" aria-label="次の素材">→</button></div>
  </div>
 </section>
 
@@ -320,7 +392,7 @@ body.dark-mode .hero-art:before{background:#282b25}
      <g fill="#8b9278"><circle cx="80" cy="118" r="18"/><circle cx="104" cy="104" r="22"/><circle cx="125" cy="122" r="17"/></g>
      <g fill="#c4bca9"><ellipse cx="225" cy="80" rx="16" ry="8"/><ellipse cx="263" cy="112" rx="22" ry="10"/><ellipse cx="210" cy="145" rx="12" ry="7"/></g>
      <path d="M178 250 Q200 198 282 204 Q372 206 394 250 Q404 314 300 330 Q196 340 178 292Z" fill="#85a6a0" stroke="#526e68" stroke-width="4"/>
-     <path d="M204 262 Q262 244 336 260 M216 296 Q284 280 366 296" fill="none" stroke="#d4e3d9" stroke-width="3"/>
+     <path class="shine" d="M204 262 Q262 244 336 260 M216 296 Q284 280 366 296" fill="none" stroke="#d4e3d9" stroke-width="3"/>
      <ellipse cx="146" cy="268" rx="22" ry="7" fill="#b9ae99"/><ellipse cx="414" cy="268" rx="22" ry="7" fill="#b9ae99"/>
      <path d="M140 262 Q280 110 420 262" fill="none" stroke="#a56f4c" stroke-width="20" stroke-linecap="round"/>
      <path d="M140 262 Q280 110 420 262" fill="none" stroke="#e0b27b" stroke-width="9" stroke-linecap="round"/>
@@ -398,6 +470,27 @@ body.dark-mode .hero-art:before{background:#282b25}
  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
    links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';
  }));
+ const motion=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const head=document.querySelector('header'),bar=document.querySelector('.progress'),art=document.querySelector('.hero-art');
+ let tick=false;
+ const onScroll=()=>{tick=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+   head.classList.toggle('compact',y>40);bar.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
+   if(motion&&innerWidth>800&&y<innerHeight*1.2)art.style.transform=`translateY(${y*-.08}px)`;};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+ document.querySelectorAll('.plan-card .stones ellipse').forEach((e,i)=>e.style.setProperty('--i',i));
+ if(motion&&'IntersectionObserver' in window){
+   document.documentElement.classList.add('motion');
+   const groups=['.section-head','.intro-grid>*','.manifesto','.plan-card','.arch-grid .kicker','.spec-row','.material','.garden-visual','.garden-copy','.timeline-item','.open-grid>div','.footer-top'];
+   groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6)*0.08+'s')}));
+   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ }
+ const grid=document.querySelector('.material-grid'),cnt=document.getElementById('matCount'),cards=[...grid.children];
+ const cur=()=>Math.round(grid.scrollLeft/((cards[1]?.offsetLeft||1)-(cards[0].offsetLeft)));
+ grid.addEventListener('scroll',()=>{cnt.textContent=String(Math.min(cards.length,cur()+1)).padStart(2,'0')+' / '+cards.length},{passive:true});
+ const go=d=>{const n=Math.max(0,Math.min(cards.length-1,cur()+d));grid.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:motion?'smooth':'auto'})};
+ document.getElementById('matPrev').addEventListener('click',()=>go(-1));
+ document.getElementById('matNext').addEventListener('click',()=>go(1));
 })();
 </script>
 </body>
