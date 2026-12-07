@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大人のお菓子の家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a quiet residence brand site, lots of air, few words
+   IDEA a private-villa listing page: one house, shown like architecture, built in confectionery
+   PICTURE full-bleed dusk elevation of the house, pond and bridge; later an exact 1/40 plan
+   COLOUR white ground, near-black ink, chocolate brown support, strawberry pink on one element each
+   TYPE Shippori Mincho display + Zen Kaku Gothic New text
+   LAYOUT laptop: nav over sky, scene full width, title band under it; phone: nav, scene, title, facts stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151311,#ece7df);--mute:light-dark(#6c655e,#a49c92);--rule:light-dark(#e6e2dc,#2c2925);--panel:light-dark(#f5f3f0,#1b1917);--choc:light-dark(#3d2417,#c79a76);--pink:#e04a68;--sky1:light-dark(#dfe6ea,#0d1624);--sky2:light-dark(#f6efe6,#2a2a3a);--win:light-dark(#5a3826,#f2b35f);--hedge:light-dark(#6f8a3a,#2f3d22);--lawn:light-dark(#93ab4c,#4b5c2c);--sugar:light-dark(#fbf8f2,#cfcabf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:18px max(5vw,16px)}
+.mark{font-family:"Shippori Mincho",serif;font-size:19px;text-decoration:none;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+.links a{text-decoration:none;padding:6px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{position:relative;height:clamp(440px,72vh,780px);background:var(--sky2)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.intro h1{font-size:clamp(44px,7vw,88px);line-height:1.05;word-break:keep-all}
+.intro .sub{font-size:17px;color:var(--mute);margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+.kick{font-size:14px;color:var(--mute);margin-bottom:14px}
+.prose{font-size:17px;max-width:38em}
+.arch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.plan{background:var(--panel);padding:clamp(12px,2vw,28px)}
+.plan svg{width:100%;height:auto;display:block}
+.plan svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;fill:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--ink);margin-bottom:18px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.nb:focus-visible,input:focus-visible,select:focus-visible,.cta:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 8px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:400}
+th{color:var(--mute);font-size:14px;width:42%}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec2{margin-top:28px}
+.spec2 th{width:30%}
+.mats{background:var(--choc);color:light-dark(#f7efe6,#1a120c)}
+.mats .kick{color:inherit;opacity:.75}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.nbs{display:flex;gap:8px}
+.nb{width:44px;height:44px;border:1px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.card{flex:0 0 clamp(220px,24vw,280px);scroll-snap-align:start;background:light-dark(#4a2d1e,#d8b08f);padding:0 0 18px}
+.card svg{display:block;width:100%;height:150px}
+.card h3{font-size:22px;padding:16px 18px 2px}
+.card .r{font-size:13px;opacity:.75;padding:0 18px}
+.card .m{font-size:16px;padding:10px 18px 0;font-weight:500}
+.card .t{font-size:14px;opacity:.85;padding:4px 18px 0;margin:0}
+.garden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px}
+.garden figure{margin:0}
+.garden svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.garden h3{font-size:22px;margin:16px 0 6px}
+.garden p{font-size:15px;color:var(--mute)}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px)}
+.days{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.days li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 28px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.days time{font-family:"Shippori Mincho",serif;font-size:clamp(26px,3vw,36px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;width:3.2em}
+.days b{font-weight:500;display:block}
+.days span{font-size:14px;color:var(--mute)}
+.days li.on time{color:var(--pink)}
+.visit{background:var(--panel)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.big{font-family:"Shippori Mincho",serif;font-size:clamp(40px,6vw,72px);line-height:1.05;margin:12px 0 18px;white-space:nowrap}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:0 12px;border:1px solid light-dark(#bdb6ad,#4a453f);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cta{font:inherit;font-weight:500;min-height:52px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;padding:0 24px}
+.cta:hover{background:var(--pink);color:#fff}
+.msg{font-size:14px;min-height:1.5em;margin:0}
+.note{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--rule)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:24px;font-size:14px}
+.fgrid .mark{font-size:24px;display:block;margin-bottom:8px}
+.fgrid dt{color:var(--mute);font-size:13px}
+.fgrid dd{margin:0 0 10px}
+@media(prefers-reduced-motion:no-preference){.ripple{animation:rp 6s ease-in-out infinite}@keyframes rp{50%{transform:translateX(14px)}}}
+@media(max-width:900px){.garden{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.garden figure:last-child{grid-column:1/-1}}
+@media(max-width:760px){.intro,.lead,.arch,.sched,.vgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.links{font-size:13px;gap:2px 14px}.hero{height:400px}.garden{grid-template-columns:minmax(0,1fr)}.garden figure:last-child{grid-column:auto}.row2{grid-template-columns:minmax(0,1fr)}th{width:38%}table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="#top">大人のお菓子の家</a>
+  <nav class="links" aria-label="ページ内">
+    <a href="#concept">コンセプト</a><a href="#architecture">建築</a><a href="#materials">素材</a><a href="#garden">庭</a><a href="#schedule">工程</a><a href="#visit">公開</a>
+  </nav>
+</header>
+
+<section class="hero" id="top" aria-label="外観">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="夕暮れの庭に建つ板チョコ屋根の平屋。手前に青いゼリーの池とバウムクーヘンの太鼓橋">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="jel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb6ec"/><stop offset="1" stop-color="#2f6fb8"/></linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3522"/><stop offset="1" stop-color="#3a2014"/></linearGradient>
+    <pattern id="waf" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#e8c78d"/><path d="M0 8H16M8 0V16" stroke="#c99d5b" stroke-width="2"/></pattern>
+    <pattern id="tile" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M0 33.5H60M59.5 0V34" stroke="#26140b" stroke-width="2.5"/><path d="M2 2H57" stroke="#7a4b31" stroke-width="1.5"/></pattern>
+    <pattern id="moss" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1.4" fill="#6f8a33" opacity=".6"/><circle cx="15" cy="16" r="1.1" fill="#b4c870" opacity=".6"/></pattern>
+    <clipPath id="roofC"><path d="M230 474 470 330H830L1070 474Z"/></clipPath>
+    <g id="pocky"><rect x="-7" y="0" width="14" height="150" rx="5" fill="#3a1f12"/><rect x="-4" y="6" width="3" height="136" fill="#6a3e27" opacity=".8"/><rect x="-6" y="150" width="12" height="26" fill="#dcae6a"/></g>
+    <g id="tree"><ellipse cx="0" cy="8" rx="78" ry="14" fill="#000" opacity=".12"/><circle cx="-34" cy="-40" r="46" fill="#3f6b3a"/><circle cx="26" cy="-56" r="56" fill="#4f7d44"/><circle cx="0" cy="-92" r="40" fill="#5c8c4d"/><path d="M-20 -20a50 50 0 0 0 70 -10" fill="none" stroke="#2f5230" stroke-width="10" opacity=".5"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <path d="M0 600C200 560 380 585 560 572 820 552 1100 590 1300 566 1460 550 1560 570 1600 566V640H0Z" fill="var(--hedge)"/>
+  <rect y="620" width="1600" height="280" fill="var(--lawn)"/>
+  <rect y="620" width="1600" height="280" fill="url(#moss)"/>
+  <path d="M1100 618H1560L1590 668H1080Z" fill="var(--sugar)"/>
+  <g fill="none" stroke="#b8b1a4" stroke-width="2" opacity=".7"><path d="M1110 632C1200 626 1260 640 1340 632S1480 626 1560 634"/><path d="M1100 648C1190 642 1260 656 1350 648S1490 642 1572 650"/></g>
+  <ellipse cx="650" cy="690" rx="470" ry="30" fill="#000" opacity=".16"/>
+  <rect x="290" y="636" width="720" height="34" fill="#d6a25a"/>
+  <g fill="#a97736">
+    <circle cx="330" cy="653" r="3"/><circle cx="380" cy="653" r="3"/><circle cx="510" cy="653" r="3"/><circle cx="650" cy="653" r="3"/><circle cx="790" cy="653" r="3"/><circle cx="930" cy="653" r="3"/><circle cx="980" cy="653" r="3"/>
+  </g>
+  <rect x="290" y="636" width="720" height="4" fill="#ecc68a"/>
+  <rect x="300" y="476" width="280" height="162" fill="url(#waf)"/>
+  <rect x="580" y="476" width="420" height="162" fill="var(--win)"/>
+  <g opacity=".55"><rect x="600" y="500" width="110" height="130" fill="url(#waf)"/><rect x="870" y="500" width="110" height="130" fill="url(#waf)"/></g>
+  <rect x="580" y="612" width="420" height="26" fill="#b9a465" opacity=".7"/>
+  <path d="M310 630 430 486M450 630 570 486" stroke="#c98d45" stroke-width="9" stroke-linecap="round"/>
+  <path d="M310 630 430 486M450 630 570 486" stroke="#e5b36b" stroke-width="3" stroke-linecap="round"/>
+  <g><use href="#pocky" x="300" y="466"/><use href="#pocky" x="440" y="466"/><use href="#pocky" x="580" y="466"/><use href="#pocky" x="720" y="466"/><use href="#pocky" x="860" y="466"/><use href="#pocky" x="1000" y="466"/></g>
+  <rect x="284" y="462" width="732" height="14" rx="6" fill="#d39a52"/>
+  <rect x="284" y="462" width="732" height="4" rx="2" fill="#f0c486"/>
+  <path d="M230 474 470 330H830L1070 474Z" fill="url(#roofG)"/>
+  <rect x="200" y="320" width="900" height="160" fill="url(#tile)" clip-path="url(#roofC)" opacity=".9"/>
+  <path d="M470 330H830" stroke="#8a5a3c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M232 474H1068" stroke="#1d0f07" stroke-width="10"/>
+  <path d="M572 660H1008L1030 684H550Z" fill="#efcf96"/>
+  <rect x="550" y="684" width="480" height="12" fill="url(#waf)"/>
+  <rect x="550" y="684" width="480" height="12" fill="#000" opacity=".15"/>
+  <g transform="translate(1260 790)">
+    <ellipse rx="250" ry="66" fill="url(#jel)" opacity=".92"/>
+    <ellipse cx="-70" cy="-22" rx="120" ry="14" fill="#fff" opacity=".35"/>
+    <g class="ripple"><path d="M40 14c30-6 60-6 90 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></g>
+  </g>
+  <g transform="translate(1260 0)">
+    <path d="M-170 806Q0 660 170 806" fill="none" stroke="#7a4a22" stroke-width="40"/>
+    <path d="M-170 806Q0 660 170 806" fill="none" stroke="#e3a95a" stroke-width="32"/>
+    <path d="M-170 806Q0 660 170 806" fill="none" stroke="#f6d39a" stroke-width="18"/>
+    <path d="M-170 806Q0 660 170 806" fill="none" stroke="#c98a40" stroke-width="5"/>
+    <g stroke="#e8577a" stroke-width="7" stroke-linecap="round"><path d="M-140 770V726M-70 735V690M0 724V678M70 735V690M140 770V726"/></g>
+    <path d="M-140 728Q0 600 140 728" fill="none" stroke="#f07a95" stroke-width="7"/>
+    <path d="M-140 728Q0 600 140 728" fill="none" stroke="#ffd0da" stroke-width="2"/>
+  </g>
+  <g><ellipse cx="190" cy="868" rx="34" ry="12" fill="#e2493c"/><ellipse cx="270" cy="812" rx="30" ry="11" fill="#f2c230"/><ellipse cx="350" cy="766" rx="28" ry="10" fill="#3d8ad0"/><ellipse cx="430" cy="730" rx="25" ry="9" fill="#5aae55"/><ellipse cx="500" cy="704" rx="22" ry="8" fill="#f08a2a"/></g>
+  <g fill="#fff" opacity=".45"><ellipse cx="180" cy="864" rx="12" ry="3"/><ellipse cx="262" cy="808" rx="10" ry="3"/><ellipse cx="342" cy="762" rx="9" ry="3"/></g>
+  <use href="#tree" x="110" y="640"/>
+  <use href="#tree" x="1520" y="660"/>
+</svg>
+</section>
+
+<section class="band">
+  <div class="wrap intro">
+    <div>
+      <h1>大人の<wbr>お菓子の家</h1>
+      <p class="sub">16m四方の庭に建つ、5間×4間の平屋。柱はポッキー、梁はプリッツ、屋根は板チョコで葺いています。</p>
+    </div>
+    <div class="facts">
+      <div><b>256㎡</b><span>敷地 16.00×16.00m</span></div>
+      <div><b>66.24㎡</b><span>平屋・1階建て</span></div>
+      <div><b>12.27</b><span>2026年 一般公開</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="concept" style="padding-top:0">
+  <div class="wrap lead">
+    <div><p class="kick">コンセプト</p><h2>模型ではなく、<br>建築として。</h2></div>
+    <div class="prose">
+      <p>40cm角の台座を1/40で読み替えると、敷地は16m四方になります。その上に、木造軸組工法に相当する構法で母屋を組みました。柱間は1間（1.82m）、軒高2.70m、棟までおよそ4.4m。</p>
+      <p>寸法を決め、平面図を描き、仕様書を書き、確認申請の書式まで揃えています。お菓子だからといって、手順は省きません。柱を立て、梁でつなぎ、チョコレートが冷えて固まってから、最後に屋根を載せます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="architecture" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <p class="kick">建築</p>
+    <h2>5間×4間、柱22本の平屋</h2>
+    <div class="arch">
+      <figure class="plan" style="margin:0">
+        <svg id="plan" viewBox="-14 -14 428 452" role="img" aria-label="平面図 縮尺1/40"></svg>
+        <figcaption class="cap">平面図 縮尺1/40。■は柱位置。北は上。</figcaption>
+      </figure>
+      <div>
+        <div class="seg" role="group" aria-label="寸法の表示">
+          <button type="button" id="u-real" aria-pressed="true">実寸</button>
+          <button type="button" id="u-model" aria-pressed="false">模型寸法</button>
+        </div>
+        <table><tbody id="dims"></tbody></table>
+        <table class="spec2"><tbody>
+          <tr><th>構造</th><td>木造軸組に相当（ポッキー柱・プリッツ梁、チョコレート接合）</td></tr>
+          <tr><th>屋根</th><td>寄棟・板チョコ葺き</td></tr>
+          <tr><th>外壁</th><td>ウエハース張り</td></tr>
+          <tr><th>基礎</th><td>ビスケット布基礎（柱位置に穿孔）</td></tr>
+          <tr><th>耐震要素</th><td>外周4面にプリッツ筋交い 各1か所以上</td></tr>
+          <tr><th>居室</th><td>居間、和室</td></tr>
+          <tr><th>区分</th><td>新3号建築物（木造平屋・延べ200㎡以下）</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mats" id="materials">
+  <div class="wrap">
+    <div class="mhead">
+      <div><p class="kick">素材</p><h2>実建築の部材を、お菓子で置き換える</h2></div>
+      <div class="nbs"><button class="nb" type="button" id="prev" aria-label="前へ">←</button><button class="nb" type="button" id="next" aria-label="次へ">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="材料仕様"></div>
+  </div>
+</section>
+
+<section class="band" id="garden">
+  <div class="wrap">
+    <p class="kick">庭</p>
+    <h2>池と橋と、砂糖の枯山水</h2>
+    <div class="garden">
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="青いゼリーの池">
+          <rect width="400" height="300" fill="var(--lawn)"/><rect width="400" height="300" fill="url(#moss)"/>
+          <ellipse cx="200" cy="160" rx="160" ry="92" fill="url(#jel)"/><ellipse cx="150" cy="122" rx="80" ry="14" fill="#fff" opacity=".35"/>
+          <ellipse cx="250" cy="200" rx="40" ry="6" fill="#fff" opacity=".25"/>
+        </svg>
+        <h3>池</h3><p>青いゼリーを流し込み、建物から離して据えています。湿気が柱に届かない距離です。</p>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="バウムクーヘンの太鼓橋">
+          <rect width="400" height="300" fill="#3f78bd"/><rect y="230" width="400" height="70" fill="var(--lawn)"/>
+          <g fill="none"><path d="M30 250Q200 40 370 250" stroke="#7a4a22" stroke-width="58"/><path d="M30 250Q200 40 370 250" stroke="#e3a95a" stroke-width="46"/><path d="M30 250Q200 40 370 250" stroke="#f6d39a" stroke-width="28"/><path d="M30 250Q200 40 370 250" stroke="#c98a40" stroke-width="7"/><path d="M30 250Q200 40 370 250" stroke="#f6d39a" stroke-width="2"/></g>
+          <g stroke="#e8577a" stroke-width="9" stroke-linecap="round"><path d="M80 182V128M140 132V76M200 116V60M260 132V76M320 182V128"/></g>
+          <path d="M72 130Q200 -30 328 130" fill="none" stroke="#f07a95" stroke-width="9"/>
+        </svg>
+        <h3>太鼓橋</h3><p>薄切りのバウムクーヘンをアーチに、欄干はいちごポッキー。両岸のビスケットにチョコで留め、ゼリーには触れさせません。</p>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="グラニュー糖の枯山水">
+          <rect width="400" height="300" fill="var(--sugar)"/>
+          <g fill="none" stroke="#c9c1b2" stroke-width="3"><path d="M0 40C80 26 140 54 220 40S340 26 400 40"/><path d="M0 70C80 56 140 84 220 70S340 56 400 70"/><path d="M0 230C80 216 140 244 220 230S340 216 400 230"/><path d="M0 260C80 246 140 274 220 260S340 246 400 260"/></g>
+          <g fill="none" stroke="#c9c1b2" stroke-width="3"><ellipse cx="200" cy="150" rx="110" ry="46"/><ellipse cx="200" cy="150" rx="80" ry="30"/></g>
+          <ellipse cx="206" cy="160" rx="50" ry="14" fill="#000" opacity=".12"/>
+          <path d="M160 156C160 120 196 104 220 118 246 132 248 156 240 160Z" fill="#6b4a37"/><path d="M168 140C180 118 206 110 222 120" stroke="#9a7158" stroke-width="5" fill="none"/>
+        </svg>
+        <h3>枯山水</h3><p>白砂利の代わりにグラニュー糖。苔は抹茶パウダーを茶こしで散らし、飛び石はマーブルチョコで門から玄関へ。</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="schedule" style="border-top:1px solid var(--rule)">
+  <div class="wrap sched">
+    <div>
+      <p class="kick">工程</p>
+      <h2>着工から公開まで、二日間</h2>
+      <p class="prose" style="margin-top:18px">確認済証を受け取ってから着工し、完了検査で検査済証が出たら公開します。検査は、溶ける前に。</p>
+    </div>
+    <ol class="days">
+      <li><time datetime="2026-12-18">12.18</time><div><b>建築確認申請・建築工事届</b><span>葛飾区へ提出。新3号建築物のため審査は7日以内</span></div></li>
+      <li><time datetime="2026-12-20">12.20</time><div><b>防火対象物使用開始届</b><span>一般公開の7日前までに消防署へ</span></div></li>
+      <li><time datetime="2026-12-26">12.26</time><div><b>着工</b><span>確認表示板を掲げ、柱と梁を組んでチョコで接合。冷蔵庫で硬化</span></div></li>
+      <li class="on"><time datetime="2026-12-27">12.27</time><div><b>竣工・完了検査・一般公開</b><span>屋根を載せ、検査済証の交付を受けてから公開</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap vgrid">
+    <div>
+      <p class="kick">一般公開</p>
+      <p class="big">2026.12.27 <span style="font-size:.45em">日</span></p>
+      <table><tbody>
+        <tr><th>所在地</th><td>東京都葛飾区（お申し込みの方にご案内します）</td></tr>
+        <tr><th>用途</th><td>一戸建ての住宅（一般公開あり）</td></tr>
+        <tr><th>火気</th><td>使用しません。キャンドル等の演出・持ち込みはできません</td></tr>
+        <tr><th>防災設備</th><td>住宅用火災警報器（寝室・台所）、消火器</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:14px">チョコレートとビスケットはよく燃えます。ご協力をお願いします。</p>
+    </div>
+    <form id="f" novalidate>
+      <h2 style="font-size:clamp(26px,3vw,34px)">見学のお申し込み</h2>
+      <label for="nm">お名前<input id="nm" name="nm" autocomplete="name" required></label>
+      <div class="row2">
+        <label for="tm">時間帯<select id="tm" name="tm"><option>午前</option><option>午後</option><option>夕方</option></select></label>
+        <label for="pp">人数<select id="pp" name="pp"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option></select></label>
+      </div>
+      <label for="em">メールアドレス<input id="em" name="em" type="email" autocomplete="email" required></label>
+      <button class="cta" type="submit">申し込む</button>
+      <p class="msg" id="msg" role="status"></p>
+      <p class="note">このフォームは見本です。入力内容はどこにも送信されません。</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap fgrid">
+    <div><span class="mark">大人のお菓子の家</span><span class="note">一戸建ての住宅 / 木造（お菓子造）平屋 / 縮尺1/40</span></div>
+    <dl><dt>構造</dt><dd>木造軸組に相当（お菓子造）</dd><dt>階数</dt><dd>地上1階</dd></dl>
+    <dl><dt>確認区分</dt><dd>建築基準法第6条第1項 新3号</dd><dt>© 2026</dt><dd>大人のお菓子の家</dd></dl>
+  </div>
+</footer>
+
+<script>
+{
+  const dims=[["敷地","40.0×40.0cm","16.00×16.00m"],["敷地面積","1,600cm²","256.00㎡"],["母屋","22.75×18.20cm","9.10×7.28m"],["建築面積・延べ面積","414cm²","66.24㎡"],["柱間隔","4.55cm","1.82m（1間）"],["軒高","6.75cm","2.70m"],["最高高さ（棟）","約11cm","約4.4m"],["縁側","13.65×2.25cm","5.46×0.90m"],["太鼓橋","約10×1.9cm","約4.0×0.75m"],["建ぺい率・容積率","25.9%","25.9%（許容 60% / 200%）"]];
+  const tb=document.getElementById('dims'),bR=document.getElementById('u-real'),bM=document.getElementById('u-model');
+  const show=real=>{tb.innerHTML=dims.map(d=>`<tr><th>${d[0]}</th><td class="n">${real?d[2]:d[1]}</td></tr>`).join('');bR.setAttribute('aria-pressed',real);bM.setAttribute('aria-pressed',!real)};
+  bR.addEventListener('click',()=>show(true));bM.addEventListener('click',()=>show(false));show(true);
+
+  const S=10,bay=45.5,hx=10,hy=10;
+  const rooms=[["水回り",0,0,2,2],["居間",2,0,3,2],["玄関",0,2,2,2],["和室",2,2,3,2]];
+  let p=`<rect x="0" y="0" width="400" height="400" fill="var(--lawn)"/>`;
+  p+=`<rect x="268" y="20" width="119" height="157" rx="4" fill="var(--sugar)" stroke="#bdb5a6"/>`;
+  p+=[60,80,120,140].map(y=>`<path d="M282 ${y}q12-8 24 0t24 0t24 0t24 0" fill="none" stroke="#a9a193" stroke-width="1.4"/>`).join('');
+  p+=`<text x="327" y="104" text-anchor="middle">枯山水</text>`;
+  p+=rooms.map(r=>`<rect x="${hx+r[1]*bay}" y="${hy+r[2]*bay}" width="${r[3]*bay}" height="${r[4]*bay}" fill="#f7e6cc" stroke="#8a5a3c" stroke-width="1.5"/><text x="${hx+(r[1]+r[3]/2)*bay}" y="${hy+(r[2]+r[4]/2)*bay+5}" text-anchor="middle" style="fill:#3d2417">${r[0]}</text>`).join('');
+  p+=`<rect x="${hx+2*bay}" y="${hy+4*bay}" width="${3*bay}" height="22.5" fill="#f2c27a" stroke="#c48d3e"/><text x="${hx+3.5*bay}" y="${hy+4*bay+16}" text-anchor="middle" style="fill:#3d2417;font-size:12px">縁側</text>`;
+  const cols=[];for(let i=0;i<=5;i++)for(let j=0;j<=4;j++){const edge=i==0||i==5||j==0||j==4;if(edge||j==2)cols.push([i,j])}
+  p+=cols.map(c=>`<rect x="${hx+c[0]*bay-3}" y="${hy+c[1]*bay-3}" width="6" height="6" fill="#3a1f12"/>`).join('');
+  p+=`<ellipse cx="313" cy="309" rx="60" ry="45" fill="#6fa6e0" stroke="#3a74b8"/><text x="282" y="314" text-anchor="middle">池</text>`;
+  p+=`<rect x="304" y="263" width="19" height="100" rx="4" fill="#f09aaa" stroke="#c0405c" stroke-width="1.5"/><text x="336" y="252" style="font-size:12px">太鼓橋</text>`;
+  const st=[[58,234,"#e2493c"],[66,265,"#f2c230"],[59,298,"#3d8ad0"],[68,330,"#5aae55"],[60,362,"#f08a2a"],[232,231,"#e2493c"],[259,242,"#3d8ad0"],[285,253,"#f2c230"],[313,376,"#5aae55"]];
+  p+=st.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="7.5" fill="${s[2]}" stroke="#0003"/>`).join('');
+  p+=[[380,213],[27,255],[380,376]].map(t=>`<circle cx="${t[0]}" cy="${t[1]}" r="13" fill="#3f6b3a"/>`).join('');
+  p+=`<rect x="45" y="397" width="35" height="10" fill="#b8792a"/><text x="62" y="428" text-anchor="middle">門</text>`;
+  p+=`<path d="M0 -6H400" stroke="var(--ink)"/><text x="200" y="-1" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--panel);stroke-width:6px">16m（模型 40cm）</text><text x="400" y="438" text-anchor="end" style="font-size:12px">北↑</text>`;
+  document.getElementById('plan').innerHTML=p;
+
+  const mats=[["基礎・土台","布基礎・土台","ビスケット","柱位置に穴をあけて差し込む","bis"],["柱","杉105角","ポッキー（6.75cmにカット）","22本。チョコで根元を固定","pky"],["梁・桁","米松","プリッツ","柱頭を一周つなぎ、チョコで接合","prz"],["筋交い","45×90","プリッツ","外周4面に1か所以上","brc"],["屋根","瓦葺き","板チョコ／ウエハース","骨組みが硬化してから最後に載せる","cho"],["縁側","檜板張り","ウエハース","軒下に収める","waf"],["接合材","金物","溶かしチョコ","冷蔵庫で完全に硬化させる","mlt"],["池","防水モルタル","青いゼリー","建物から離して設置","jel"],["枯山水","白砂利","グラニュー糖","湿気を避ける","sug"],["苔","杉苔","抹茶パウダー","茶こしで散布","mat"],["飛び石","鞍馬石","マーブルチョコ","門から玄関へ、縁側から橋へ","mar"],["太鼓橋","木造アーチ橋","バウムクーヘン＋いちごポッキー","両岸のビスケットにチョコで固定","bau"]];
+  const sw={
+    bis:`<rect width="280" height="150" fill="#d6a25a"/><rect x="0" y="0" width="280" height="8" fill="#ecc68a"/>${[40,100,160,220].map(x=>`<circle cx="${x}" cy="75" r="6" fill="#a97736"/>`).join('')}`,
+    pky:`<rect width="280" height="150" fill="#f3e3cc"/>${[60,110,160,210].map((x,i)=>`<g transform="rotate(${-8+i*5} ${x} 75)"><rect x="${x-6}" y="10" width="12" height="104" rx="5" fill="#3a1f12"/><rect x="${x-5}" y="112" width="10" height="28" fill="#dcae6a"/></g>`).join('')}`,
+    prz:`<rect width="280" height="150" fill="#f3e3cc"/>${[45,75,105].map(y=>`<rect x="20" y="${y}" width="240" height="11" rx="5" fill="#d39a52"/><rect x="20" y="${y}" width="240" height="3" rx="2" fill="#f0c486"/>`).join('')}`,
+    brc:`<rect width="280" height="150" fill="url(#waf)"/><path d="M30 130 250 20" stroke="#c98d45" stroke-width="12" stroke-linecap="round"/><path d="M30 130 250 20" stroke="#e5b36b" stroke-width="4" stroke-linecap="round"/>`,
+    cho:`<rect width="280" height="150" fill="#4a2b1a"/>${[0,1,2,3].map(i=>[0,1,2].map(j=>`<rect x="${12+i*66}" y="${12+j*44}" width="58" height="36" rx="3" fill="#5a3522" stroke="#2a150b" stroke-width="2"/>`).join('')).join('')}`,
+    waf:`<rect width="280" height="150" fill="url(#waf)"/>`,
+    mlt:`<rect width="280" height="150" fill="#f3e3cc"/><path d="M0 0H280V50C250 50 250 110 230 110S210 50 180 50 160 90 140 90 120 50 90 50 70 120 50 120 30 50 0 50Z" fill="#3a1f12"/>`,
+    jel:`<rect width="280" height="150" fill="url(#jel)"/><ellipse cx="100" cy="40" rx="80" ry="10" fill="#fff" opacity=".35"/>`,
+    sug:`<rect width="280" height="150" fill="#fbf8f2"/>${[30,60,90,120].map(y=>`<path d="M0 ${y}q35-10 70 0t70 0t70 0t70 0" fill="none" stroke="#cfc7b8" stroke-width="2.5"/>`).join('')}`,
+    mat:`<rect width="280" height="150" fill="#93ab4c"/><rect width="280" height="150" fill="url(#moss)"/>`,
+    mar:`<rect width="280" height="150" fill="#93ab4c"/>${[["#e2493c",60,60],["#f2c230",120,90],["#3d8ad0",180,55],["#5aae55",230,100],["#f08a2a",90,115]].map(m=>`<ellipse cx="${m[1]}" cy="${m[2]}" rx="24" ry="15" fill="${m[0]}"/>`).join('')}`,
+    bau:`<rect width="280" height="150" fill="#f3e3cc"/>${[70,58,46,34,22].map((r,i)=>`<circle cx="140" cy="75" r="${r}" fill="${i%2?'#f6d39a':'#e3a95a'}"/>`).join('')}<circle cx="140" cy="75" r="12" fill="#f3e3cc"/>`
+  };
+  const rail=document.getElementById('rail');
+  rail.innerHTML=mats.map(m=>`<article class="card"><svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sw[m[4]]}</svg><h3>${m[0]}</h3><p class="r" style="margin:0">実建築では ${m[1]}</p><p class="m" style="margin:0">${m[2]}</p><p class="t">${m[3]}</p></article>`).join('');
+  const step=d=>{const c=rail.querySelector('.card');rail.scrollBy({left:d*((c?c.offsetWidth:260)+16),behavior:'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+  const f=document.getElementById('f'),msg=document.getElementById('msg');
+  f.addEventListener('submit',e=>{e.preventDefault();const nm=f.nm.value.trim(),em=f.em.value.trim();
+    if(!nm||!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='お名前とメールアドレスを入力してください。';return}
+    msg.textContent=`${f.tm.value}・${f.pp.value}で受け付ける内容を確認しました。見本のフォームのため、実際には送信していません。`});
+}
+</script>
+</body>
+</html>
