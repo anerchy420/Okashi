@@ -47,9 +47,56 @@ ol.steps b{font-weight:700}
 .chk li{padding-left:18px;position:relative;margin-bottom:4px;break-inside:avoid}
 .chk li::before{content:"";position:absolute;left:0;top:3px;width:10px;height:10px;border:1.2px solid var(--ink)}
 .tpl{width:182mm;height:250mm;display:block}
+.bar,.screen-only{display:none}
+.site{width:56%;margin-inline:auto}
+@media screen{
+ html{-webkit-text-size-adjust:100%}
+ body{font-size:16px;line-height:1.75;max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));background:#fff}
+ .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 -16px 20px;padding:10px 16px;font-size:13px}
+ .bar span{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .bar a{flex:none;color:#fff;background:var(--ink);text-decoration:none;padding:9px 14px;font-weight:700;border-radius:2px}
+ .screen-only{display:block}
+ .page{break-after:auto}
+ section{margin-bottom:44px}
+ .cover{height:auto;gap:22px}
+ h2{font-size:22px;margin-top:8px}
+ h3{font-size:17px}
+ table{font-size:14px}
+ thead th{font-size:13px}
+ .sm{font-size:13px}
+ .note,.warn{font-size:14.5px}
+ .tpl{width:100%;height:auto;max-width:520px}
+ a{color:var(--choc)}
+}
+@media screen and (max-width:680px){
+ body{font-size:15.5px}
+ h1{font-size:34px}
+ .two{grid-template-columns:minmax(0,1fr);gap:0}
+ .keys{grid-template-columns:1fr 1fr;row-gap:12px}
+ .keys b{font-size:20px}
+ .toc,.chk{columns:1}
+ .site{width:100%}
+ .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .fig.wide svg{min-width:620px;width:620px!important}
+ .fig.wide::after{content:"← 図は横にスクロールできます →";display:block;font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+ .fig.site svg{min-width:460px;width:460px!important}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody{display:block}
+ table.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}
+ table.stack td{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left;white-space:normal}
+ table.stack td::before{content:attr(data-l);font-size:12.5px;color:var(--mute);padding-top:2px}
+ table.stack td:first-child{display:block;font-size:16px;font-weight:700;padding-bottom:4px}
+ table.stack td:first-child::before{display:none}
+ table.cut td:first-child{display:inline-block;margin-right:10px;color:var(--choc)}
+ table.cut td:nth-child(2){display:inline-block;font-size:16px;font-weight:700}
+ table.cut td:nth-child(2)::before{display:none}
+ ol.steps>li{padding-left:34px}
+}
+@media print{.bar,.screen-only{display:none!important}}
 </style>
 </head>
 <body>
+<div class="bar"><span>大人のお菓子の家 材料・組立手順書</span><a href="build-guide.pdf">PDF版（印刷用）</a></div>
 
 <section class="page cover">
   <div>
@@ -150,7 +197,7 @@ ol.steps b{font-weight:700}
 
 <section class="page">
   <h2 style="margin-top:6px">3. カットリスト</h2>
-  <table>
+  <table class="cut">
     <thead><tr><th style="width:6%">記号</th><th style="width:17%">部材</th><th style="width:14%">材料</th><th class="n" style="width:20%">長さ・寸法</th><th class="n" style="width:9%">数</th><th>切り方・メモ</th></tr></thead>
     <tbody>
       <tr><td>C</td><td>柱</td><td>ポッキー</td><td class="n">6.75cm</td><td class="n">22</td><td>チョコ側を上に。持ち手側を落とす。基礎の穴を貫通させて母屋ボードに直接立てる</td></tr>
@@ -171,7 +218,7 @@ ol.steps b{font-weight:700}
   <div class="note"><b>同じ長さを正確に切るコツ：</b>紙に6.75cm・9.10cm・4.55cmの線を引いた「カット治具」を作り、部材を当てて印を付けます。ポッキー・プリッツはカッターで一周浅く筋を入れてから折ると、断面がきれいに出ます。板チョコは、熱湯で温めて水気を拭いた包丁で切ります。</div>
 
   <h2 style="margin-top:12px">4. 図面</h2>
-  <figure class="fig">
+  <figure class="fig wide">
   <svg viewBox="-4 -4 32.5 27.5" style="width:84%;margin:auto">
     <rect x="-2.25" y="-2.25" width="27.25" height="22.7" fill="none" stroke="#999" stroke-width=".06" stroke-dasharray=".4 .3"/>
     <g stroke="#e3c08a" stroke-width="1.5" stroke-linecap="square"><path d="M0 0H22.75V18.2H0Z M0 9.1H22.75 M9.1 0V18.2" fill="none"/></g>
@@ -196,7 +243,7 @@ ol.steps b{font-weight:700}
 </section>
 
 <section class="page">
-  <figure class="fig">
+  <figure class="fig wide">
   <svg viewBox="-4 -1 35 14">
     <rect x="-4" y="12" width="31" height=".6" fill="#93ab4c"/>
     <rect x="2.25" y="11.5" width="18.2" height=".5" fill="#d6a25a"/>
@@ -221,7 +268,7 @@ ol.steps b{font-weight:700}
   <figcaption>断面図（南北方向、模型寸法cm）。屋根勾配 約3.7寸。屋根は梁の上端（壁の線）で支え、軒先は外へ2.25cm持ち出す。</figcaption>
   </figure>
 
-  <figure class="fig" style="width:56%;margin-inline:auto">
+  <figure class="fig wide site">
   <svg viewBox="-2 -2 44 45">
     <rect width="40" height="40" fill="#b5c47a" stroke="#1f1d1a" stroke-width=".12"/>
     <rect x="1" y="1" width="22.75" height="18.2" fill="#f2e4cc" stroke="#8a5a3c" stroke-width=".12"/>
@@ -358,6 +405,7 @@ ol.steps b{font-weight:700}
 <section>
   <h2 style="margin-top:6px">付録 屋根型紙（原寸・半分）</h2>
   <p class="sm" style="margin:0 0 4px">「実際のサイズ（100%）」で印刷。下の5cm線を測って確認。点線が中心線：型紙を切り抜き、裏返して残り半分を描き足す。</p>
+  <p class="sm screen-only">型紙は原寸で使うため、<a href="build-guide.pdf">PDF版</a>を「実際のサイズ（100%）」で印刷してください。</p>
   <svg class="tpl" viewBox="0 0 182 250">
     <g fill="#f5f1ea" stroke="#1f1d1a" stroke-width=".4">
       <path d="M8 4H30.75L144.25 125.2H8Z"/>
@@ -389,6 +437,7 @@ ol.steps b{font-weight:700}
   [[0,'N'],[4,'N'],[0,'S']].forEach(([i,f])=>{const y=f=='N'?-.8:19;K.push(`<path d="M${i*b+.4} ${y}H${(i+1)*b-.4}"/><text x="${(i+.5)*b}" y="${f=='N'?y-.35:y+.85}" font-size=".55" fill="#1f1d1a" stroke="none" text-anchor="middle">K</text>`)});
   [[0,'W'],[3,'W'],[0,'E'],[3,'E']].forEach(([j,f])=>{const x=f=='W'?-.8:23.55;K.push(`<path d="M${x} ${j*b+.4}V${(j+1)*b-.4}"/><text x="${f=='W'?x-.4:x+.4}" y="${(j+.5)*b+.2}" font-size=".55" fill="#1f1d1a" stroke="none" text-anchor="${f=='W'?'end':'start'}">K</text>`)});
   document.getElementById('braces').innerHTML=K.join('');
+  document.querySelectorAll('table').forEach(t=>{const h=t.tHead;if(!h||h.rows[0].cells.length<4)return;t.classList.add('stack');const L=[...h.rows[0].cells].map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(tr=>[...tr.cells].forEach((c,i)=>{c.dataset.l=L[i]||'';const w=document.createElement('span');while(c.firstChild)w.appendChild(c.firstChild);c.appendChild(w)}))});
 }
 </script>
 </body>
